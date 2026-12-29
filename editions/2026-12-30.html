@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ee; --paper:#fffdf8; --ink:#16161a; --sub:#5b5b66; --line:#e4e0d6;
+  --accent:#c2410c; --up:#0f8a5f; --down:#c62839; --up-bg:#e3f4ec; --down-bg:#fbe7ea;
+  --chip:#efece4; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+  --c-geo:#b4232f; --c-macro:#1d4ed8; --c-tech:#7c3aed; --c-japan:#be185d; --c-asia:#b45309; --c-energy:#0f766e; --c-other:#475569; --c-sports:#15803d; --c-life:#0369a1; --c-ent:#c026d3; --c-trend:#ea580c; --c-sci:#4f46e5; --c-world:#0e7490; --c-usa:#1e40af;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0f1014; --paper:#17181e; --ink:#ecebe7; --sub:#a0a0ab; --line:#2a2b33;
+    --accent:#fb923c; --up:#34d399; --down:#f87171; --up-bg:#0f2a21; --down-bg:#33161b;
+    --chip:#23242c; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    --c-geo:#f87171; --c-macro:#60a5fa; --c-tech:#a78bfa; --c-japan:#f472b6; --c-asia:#fbbf24; --c-energy:#2dd4bf; --c-other:#94a3b8; --c-sports:#4ade80; --c-life:#38bdf8; --c-ent:#e879f9; --c-trend:#fb923c; --c-sci:#818cf8; --c-world:#22d3ee; --c-usa:#93c5fd;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1014; --paper:#17181e; --ink:#ecebe7; --sub:#a0a0ab; --line:#2a2b33;
+  --accent:#fb923c; --up:#34d399; --down:#f87171; --up-bg:#0f2a21; --down-bg:#33161b;
+  --chip:#23242c; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  --c-geo:#f87171; --c-macro:#60a5fa; --c-tech:#a78bfa; --c-japan:#f472b6; --c-asia:#fbbf24; --c-energy:#2dd4bf; --c-other:#94a3b8; --c-sports:#4ade80; --c-life:#38bdf8; --c-ent:#e879f9; --c-trend:#fb923c; --c-sci:#818cf8; --c-world:#22d3ee; --c-usa:#93c5fd;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.num{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+
+/* masthead */
+header.mast{border-bottom:3px double var(--ink);padding:28px 0 14px}
+.mast-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--sub);letter-spacing:.08em}
+.mast h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(34px,6vw,64px);line-height:1.1;margin:10px 0 4px;letter-spacing:.02em}
+.mast h1 span{color:var(--accent)}
+.mast .date{font-family:"Shippori Mincho",serif;font-size:18px}
+.tools{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+select.btn{appearance:none;padding-right:12px}
+
+/* ticker */
+.ticker{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:22px 0}
+.tk{padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0;min-width:0}
+.tk .n{font-size:11px;color:var(--sub);letter-spacing:.04em}
+.tk .v{font-size:19px;font-weight:800}
+.tk .c{font-size:12px;font-weight:600}
+.tk .note{font-size:10.5px;color:var(--sub);line-height:1.4;margin-top:2px}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--sub)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-bottom:28px}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.summary{padding:24px 26px}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:700;text-transform:uppercase}
+.summary h2{font-family:"Shippori Mincho",serif;font-size:clamp(20px,2.6vw,27px);line-height:1.45;margin:6px 0 14px}
+.summary ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.summary li{counter-increment:s;position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--line);font-size:15px}
+.summary li::before{content:counter(s);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 13px/26px Inter;text-align:center}
+.mood{padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.gauge{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,var(--down),#d4a017 50%,var(--up))}
+.gauge i{position:absolute;top:-5px;width:4px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
+.gauge-l{display:flex;justify-content:space-between;font-size:11px;color:var(--sub)}
+.mood .lbl{font-size:24px;font-weight:900}
+.mood p{margin:0;font-size:14px;color:var(--sub)}
+.themes{display:flex;flex-wrap:wrap;gap:6px}
+.theme{background:var(--chip);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:500}
+
+/* section heads */
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--ink);padding-top:10px;margin:34px 0 16px;flex-wrap:wrap}
+.sh h3{font-family:"Shippori Mincho",serif;font-size:24px;margin:0}
+.sh small{color:var(--sub);font-size:12px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.f{border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:999px;padding:3px 12px;font:inherit;font-size:12px;cursor:pointer}
+.f.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* stories */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.story{grid-column:span 6;padding:22px 24px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--cat)}
+.story.lvl3{grid-column:span 12}
+.story.lvl1{grid-column:span 6}
+@media (max-width:980px){.story.lvl1{grid-column:span 6}}
+@media (max-width:720px){.story,.story.lvl1,.story.lvl3{grid-column:span 12}}
+.meta{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--sub);flex-wrap:wrap}
+.cat{color:var(--cat);font-weight:700;letter-spacing:.06em}
+.stars{color:var(--accent);letter-spacing:1px}
+.story h4{font-family:"Shippori Mincho",serif;font-size:20px;line-height:1.45;margin:0}
+.story.lvl3 h4{font-size:clamp(22px,2.8vw,30px)}
+.story p{margin:0;font-size:14.5px}
+.why{background:var(--chip);border-radius:12px;padding:10px 14px;font-size:13.5px}
+.why b{color:var(--accent);font-size:11px;letter-spacing:.12em;display:block}
+.impact{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.impact{grid-template-columns:minmax(0,1fr)}.ticker{grid-template-columns:repeat(2,minmax(0,1fr))}.summary,.story,.mood{padding:18px}}
+.imp{border-radius:12px;padding:10px 12px;font-size:12.5px}
+.imp.u{background:var(--up-bg)} .imp.d{background:var(--down-bg)}
+.imp h5{margin:0 0 4px;font-size:11px;letter-spacing:.1em}
+.imp.u h5{color:var(--up)} .imp.d h5{color:var(--down)}
+.imp ul{margin:0;padding:0;list-style:none}
+.imp li{padding:3px 0;line-height:1.5}
+.imp li b{font-weight:700}
+.imp li code{font-family:Inter;font-size:10.5px;background:var(--paper);border-radius:4px;padding:0 4px;margin-left:4px;color:var(--sub)}
+.imp li span{display:block;color:var(--sub);font-size:11.5px}
+.src{font-size:11.5px;color:var(--sub);margin-top:auto}
+.src a{color:var(--sub);text-decoration:underline;text-underline-offset:2px;margin-right:10px}
+
+/* sectors & calendar */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.sectors{padding:8px 0}
+.sec{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 20px;border-bottom:1px solid var(--line);align-items:start}
+.sec:last-child{border-bottom:0}
+.arrow{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:15px}
+.arrow.up{background:var(--up-bg)} .arrow.down{background:var(--down-bg)} .arrow.flat{background:var(--chip)}
+.sec b{font-size:14.5px} .sec div span{display:block;font-size:12.5px;color:var(--sub);line-height:1.55}
+.cal{padding:8px 0}
+.ev{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev .d{font-family:Inter;font-weight:800;font-size:14px}
+.ev .d small{display:block;font-weight:600;font-size:11px;color:var(--sub)}
+.ev b{font-size:14px} .ev span{display:block;font-size:12.5px;color:var(--sub);line-height:1.55}
+
+
+/* weather */
+.wx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0 28px}
+@media (max-width:620px){.wx{grid-template-columns:minmax(0,1fr)}.wx .jma{grid-column:auto}}
+.place{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.place .top{display:flex;align-items:center;gap:14px}
+.place .ic{font-size:44px;line-height:1}
+.place .nm{font-size:12px;color:var(--sub);letter-spacing:.1em}
+.place .tx{font-size:20px;font-weight:900;line-height:1.3}
+.place .tp{margin-left:auto;text-align:right;font-family:Inter;line-height:1.2}
+.place .tp b{font-size:26px;color:var(--down)} .place .tp span{font-size:15px;color:#3b82f6;display:block}
+.advice{display:flex;flex-wrap:wrap;gap:6px}
+.advice span{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--chip)}
+.advice .rain{background:#dbeafe;color:#1e40af}
+:root[data-theme="dark"] .advice .rain{background:#172554;color:#93c5fd}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .advice .rain{background:#172554;color:#93c5fd}}
+.hours{display:flex;gap:4px;text-align:center;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.hours-hint{font-size:11px;color:var(--sub);display:flex;justify-content:space-between}
+.hr{flex:0 0 44px;scroll-snap-align:start;font-size:11px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.hr.nd{margin-left:8px}
+.hr.nd::before{content:"明日";position:absolute;left:-7px;top:-2px;bottom:0;border-left:2px dashed var(--accent);padding-left:3px;font-size:9px;color:var(--accent);font-weight:700;writing-mode:vertical-rl}
+.hr .hi{font-size:15px;line-height:1.2}
+.hr .bar{width:100%;height:34px;background:var(--chip);border-radius:6px;position:relative;overflow:hidden}
+.hr .bar i{position:absolute;left:0;right:0;bottom:0;background:#60a5fa;opacity:.8}
+.hr b{font-family:Inter;color:var(--ink);font-size:11.5px}
+.tmr{font-size:12.5px;color:var(--sub);border-top:1px solid var(--line);padding-top:8px}
+.jma{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.jma p{margin:0;font-size:14.5px;font-weight:500}
+.jma .pops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.jma .pops div{background:var(--chip);border-radius:10px;padding:6px 0;font-size:11px;color:var(--sub)}
+.jma .pops b{display:block;font:800 17px Inter;color:var(--ink)}
+.jma small{color:var(--sub);font-size:11px}
+
+/* topics */
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.topic{padding:18px 20px;display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--cat)}
+.topic h4{margin:0;font-size:16.5px;line-height:1.5;font-weight:700}
+.topic p{margin:0;font-size:13.5px;color:var(--sub)}
+.topic .hook{font-size:12.5px;background:var(--chip);border-radius:10px;padding:7px 10px;color:var(--ink)}
+/* world（現地メディアが伝える海外ニュース） */
+.world-intro{margin:0 0 14px;font-size:14px;color:var(--sub)}
+.world{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.wn{padding:18px 20px;display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--c-world)}
+.wn .where{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);font-weight:600}
+.wn .where .fl{font-size:22px;line-height:1}
+.wn .where .rg{margin-left:auto;background:var(--chip);border-radius:999px;padding:2px 9px;font-weight:500;white-space:nowrap}
+.wn h4{margin:0;font-size:16.5px;line-height:1.5;font-weight:700}
+.wn .orig{font-size:12px;color:var(--sub);font-style:italic;border-left:2px solid var(--line);padding-left:8px;overflow-wrap:anywhere}
+.wn p{margin:0;font-size:13.5px;color:var(--sub)}
+.wn .local{font-size:12.5px;background:var(--chip);border-radius:10px;padding:7px 10px;color:var(--ink)}
+.wn .via{font-size:11.5px;color:var(--sub);margin-top:auto}
+.wn.watch{border-top-color:var(--accent)}
+.wn .badge{font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px}
+.wn .delta{font-size:12.5px;border-left:3px solid var(--accent);padding:4px 10px;color:var(--ink)}
+.wn .delta b{color:var(--accent);margin-right:6px}
+.usa .wn{border-top-color:var(--c-usa)}
+.usa .wn .how{font-size:12.5px;background:var(--chip);border-radius:10px;padding:7px 10px;color:var(--ink)}
+.usa .wn .how b{color:var(--c-usa);display:block;font-size:11px;margin-bottom:2px}
+.weekly{padding:22px 24px;border-left:4px solid var(--accent)}
+.weekly h4{font-family:"Shippori Mincho",serif;font-size:20px;margin:4px 0 8px}
+.weekly>p{margin:0 0 12px;font-size:14px}
+.weekly .wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px}
+.weekly .wk div{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:13px}
+.weekly .wk b{display:block;font-size:13.5px;margin-bottom:3px}
+.trivia{padding:20px 22px;background:var(--ink);color:var(--paper);border:0}
+.trivia .eyebrow{color:var(--accent)}
+.trivia h4{font-family:"Shippori Mincho",serif;font-size:19px;margin:6px 0}
+.trivia p{margin:0;font-size:13.5px;opacity:.85}
+
+/* weekly */
+.week{grid-column:1/-1;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.week-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:flex;gap:4px;background:var(--chip);padding:3px;border-radius:999px}
+.seg button{border:0;background:transparent;color:var(--sub);font:inherit;font-size:12px;padding:3px 12px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--paper);color:var(--ink);font-weight:700;box-shadow:var(--shadow)}
+.days{display:grid;grid-template-columns:repeat(8,minmax(64px,1fr));gap:6px;overflow-x:auto;padding-bottom:4px}
+.day{background:var(--chip);border-radius:12px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}
+.day .dl{font-size:12px;font-weight:700}
+.day .dl small{font-weight:500;color:var(--sub);margin-left:2px}
+.day.sat .dl small{color:#3b82f6} .day.sun .dl small{color:var(--down)}
+.day .di{font-size:24px;line-height:1.3}
+.day .dt{font-size:11.5px;color:var(--sub)}
+.day .dx{font:800 15px Inter;color:var(--down)} .day .dn{font:600 12px Inter;color:#3b82f6}
+.day .dp{font-size:11px;font-family:Inter;color:var(--sub)}
+.day .dp.wet{color:#3b82f6;font-weight:700}
+
+/* changes */
+.changes{padding:6px 0}
+.chg{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:13px 20px;border-bottom:1px solid var(--line);align-items:start}
+.chg:last-child{border-bottom:0}
+.chg .when{font-size:11.5px;font-weight:700;background:var(--accent);color:var(--paper);border-radius:8px;padding:3px 9px;white-space:nowrap;margin-top:2px}
+.chg .when.later{background:var(--chip);color:var(--ink)}
+.chg b{font-size:15px} .chg span{display:block;font-size:13px;color:var(--sub);line-height:1.6}
+
+/* follow-up */
+.fu{background:var(--accent);color:var(--paper);font-weight:700;border-radius:6px;padding:0 7px;font-size:11px;letter-spacing:.05em}
+.delta{font-size:13px;border-left:3px solid var(--accent);padding:2px 0 2px 10px;color:var(--ink)}
+.delta b{color:var(--accent);font-size:11px;letter-spacing:.08em;margin-right:6px}
+
+/* glossary */
+.term{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* tap-to-open details */
+.tap{cursor:pointer}
+.tap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card.tap{transition:transform .15s ease, box-shadow .15s ease}
+.card.tap:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.06),0 14px 32px rgba(0,0,0,.1)}
+.imp li.tap{border-radius:8px;padding:5px 22px 5px 6px;margin:0 -6px;position:relative}
+.imp li.tap::after{content:"›";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--sub)}
+.imp li.tap:hover{background:var(--paper)}
+.tk.tap:hover,.sec.tap:hover,.ev.tap:hover,.chg.tap:hover{background:var(--chip)}
+.sec.tap,.ev.tap,.chg.tap{position:relative;padding-right:30px}
+.sec.tap::after,.ev.tap::after,.chg.tap::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--sub)}
+.readmore{font-size:12.5px;font-weight:700;color:var(--accent)}
+@media (prefers-reduced-motion: reduce){.card.tap,.sheet{transition:none!important;animation:none!important}}
+
+.sheet-bg{position:fixed;inset:0;background:rgba(10,10,14,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--paper);color:var(--ink);width:min(680px,100%);max-height:88vh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:up .22s ease-out;padding-bottom:env(safe-area-inset-bottom, 0px)}
+@media (min-width:760px){.sheet-bg{align-items:center}.sheet{border-radius:22px;max-height:84vh}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sheet-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 4px;gap:8px}
+.sheet-bar button{background:var(--chip);border:0;color:var(--ink);border-radius:999px;font:inherit;font-size:13px;padding:5px 14px;cursor:pointer}
+.sheet-bar .grab{width:40px;height:4px;border-radius:4px;background:var(--line)}
+.sheet-body{overflow-y:auto;padding:6px 24px 28px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.sheet-body h3{font-family:"Shippori Mincho",serif;font-size:23px;line-height:1.4;margin:0;text-wrap:balance}
+.sheet-body p{margin:0;font-size:15px;line-height:1.85}
+.sheet-body .sec-t{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--accent);margin-bottom:4px}
+.sheet-body .box{background:var(--chip);border-radius:14px;padding:12px 16px}
+.sheet-body .dir{font-size:12px;font-weight:800;letter-spacing:.08em}
+.sheet-body .codes{display:flex;flex-wrap:wrap;gap:6px}
+.sheet-body .codes a{font:600 12.5px Inter,sans-serif;background:var(--chip);border-radius:999px;padding:4px 12px;text-decoration:none}
+.sheet-body .codes a:hover{background:var(--line)}
+.sheet-body .lst{display:flex;flex-direction:column;gap:6px}
+.sheet-body .lst .it{border:1px solid var(--line);border-radius:12px;padding:10px 34px 10px 14px;position:relative;font-size:13.5px}
+.sheet-body .lst .it::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--sub)}
+.sheet-body .lst .it b{display:block;font-size:14.5px}
+.sheet-body .lst .it code{font-family:Inter;font-size:11px;color:var(--sub);margin-left:6px}
+.sheet-body .lst .it span{color:var(--sub)}
+.sheet-body .lst .it.u b{color:var(--up)} .sheet-body .lst .it.d b{color:var(--down)}
+.sheet-body .note{font-size:11.5px;color:var(--sub)}
+.sheet-body .src a{font-size:12.5px;color:var(--sub);margin-right:12px}
+
+/* track record */
+.trk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px}
+@media (max-width:820px){.trk{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.kpi{background:var(--paper);padding:14px 16px}
+.kpi .n{font-size:11px;color:var(--sub)}
+.kpi .v{font:800 26px Inter,sans-serif}
+.kpi .s{font-size:11px;color:var(--sub)}
+.review{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.review p{margin:0;font-size:14px}
+.rv{border:1px solid var(--line);border-radius:12px;padding:10px 34px 10px 14px;position:relative;font-size:13px}
+.rv b{display:block;font-size:14px}
+.rv::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--sub)}
+.res{padding:4px 0}
+.rs{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 32px 10px 16px;border-bottom:1px solid var(--line);position:relative}
+.rs:last-child{border-bottom:0}
+.rs::after{content:"›";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--sub)}
+.rs:hover{background:var(--chip)}
+.vd{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px}
+.vd.hit{background:var(--up-bg);color:var(--up)} .vd.miss{background:var(--down-bg);color:var(--down)} .vd.flat{background:var(--chip);color:var(--sub)}
+.rs .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.rs .nm small{display:block;font-weight:400;color:var(--sub);font-size:11.5px}
+.rs .fig{text-align:right;font-family:Inter;font-size:13px;font-weight:700;line-height:1.35}
+.rs .fig small{display:block;font-weight:500;font-size:11px;color:var(--sub)}
+.lessons{margin:0;padding:6px 20px 14px 36px;font-size:13.5px}
+.lessons li{padding:4px 0}
+.empty{padding:18px 20px;color:var(--sub);font-size:13.5px}
+
+footer{color:var(--sub);font-size:11.5px;text-align:center;padding:40px 0 60px;line-height:1.8}
+.hidden,[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-top">
+      <span id="updated"></span>
+      <div class="tools">
+        <select class="btn" id="archive" aria-label="過去の号"></select>
+        <button class="btn" id="theme">◐</button>
+      </div>
+    </div>
+    <h1>Morning <span>Brief</span></h1>
+    <div class="date" id="date"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="sh" id="wxHead"><h3>今日の天気</h3><small id="wxNote"></small></div>
+  <section class="wx" id="weather"></section>
+
+  <section class="hero">
+    <div class="card summary">
+      <div class="eyebrow">Today in 30 seconds</div>
+      <h2 id="lead"></h2>
+      <ol id="points"></ol>
+    </div>
+    <div class="card mood">
+      <div class="eyebrow">Market Mood</div>
+      <div class="lbl" id="moodLabel"></div>
+      <div><div class="gauge"><i id="needle"></i></div><div class="gauge-l"><span>リスクオフ</span><span>中立</span><span>リスクオン</span></div></div>
+      <p id="moodText"></p>
+      <div class="eyebrow" style="margin-top:4px">Key Themes</div>
+      <div class="themes" id="themes"></div>
+    </div>
+  </section>
+
+  <div class="sh" id="weeklyHead" hidden><h3>今週のまとめ</h3><small>1週間で何が起き、どこに行き着いたか</small></div>
+  <section class="card weekly" id="weekly" hidden></section>
+
+  <div class="sh" id="chgHead"><h3>今日から変わること</h3><small>制度・値上げ・サービス変更など</small></div>
+  <section class="card changes" id="changes"></section>
+
+  <div class="sh">
+    <h3>今日の重要ニュース</h3>
+    <div class="filters" id="filters"></div>
+  </div>
+  <section class="grid" id="stories"></section>
+
+  <div class="sh" id="worldHead"><h3>世界の現地ニュース</h3><div class="filters" id="wfilters"></div></div>
+  <p class="world-intro" id="worldIntro"></p>
+  <section class="world" id="world"></section>
+
+  <div class="sh" id="usaHead"><h3>アメリカでいま起きていること</h3><small>新しい稼ぎ方・ビジネス・流行・暮らしの変化</small></div>
+  <p class="world-intro" id="usaIntro"></p>
+  <section class="world usa" id="usa"></section>
+
+  <div class="sh"><h3>世の中の話題</h3><small>スポーツ・くらし・エンタメ・トレンド — 知っておくと会話に困らない</small></div>
+  <section class="topics" id="topics"></section>
+
+  <div class="sh"><h3>マーケット</h3><small>前営業日の終値ベース</small></div>
+  <section class="ticker" id="ticker" style="margin-top:0"></section>
+
+  <div class="sh"><h3>予想の答え合わせ</h3><small>「追い風・逆風」の予想を実際の株価で検証（日本株はTOPIX、米国株はS&amp;P500との差で判定。5営業日後を重視）</small></div>
+  <section class="trk" id="track">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="kpis" id="kpis"></div>
+      <div class="card review" id="review"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card res" id="results"></div>
+      <div class="card" id="lessonsBox"><div class="eyebrow" style="padding:16px 20px 0">これまでの学び</div><ol class="lessons" id="lessons"></ol></div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div>
+      <div class="sh"><h3>セクターの風向き</h3><small>ニュースから読む追い風・逆風</small></div>
+      <div class="card sectors" id="sectors"></div>
+    </div>
+    <div>
+      <div class="sh"><h3>今後の注目予定</h3><small>相場や暮らしに関わるイベント</small></div>
+      <div class="card cal" id="calendar"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  AIが公開ニュースを収集・要約したものです。天気は気象庁・Open-Meteoのデータ。銘柄の記載は連想・影響の整理であり投資助言ではありません。<br>
+  数値は前営業日の終値ベース。最終判断は必ず一次情報でご確認ください。
+</footer>
+
+<div class="sheet-bg" id="sheetBg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="詳しい説明">
+    <div class="sheet-bar"><button id="sheetBack" hidden>‹ 戻る</button><span class="grab"></span><button id="sheetX" aria-label="閉じる">閉じる</button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script id="news-data" type="application/json">{"date": "2026-12-30", "generated_at": "2026-12-30 07:20 JST", "lead": "12月30日(水)、東京証券取引所は2026年最後の取引日「大納会」を迎えた。前日29日の東京市場では日経平均株価が前日比808円54銭(1.35%)高の6万0755円81銭で3営業日ぶりに反発し、TOPIXも40.05ポイント(1.02%)高の3956.62で取引を終えた。米国市場での半導体株高の流れを引き継ぎ東京エレクトロンやアドバンテストなど値がさ株に買いが入ったほか、米国によるキューバ攻撃への懸念も「経済への影響は限定的」との見方から後退し、防衛関連のIHIは5.4%高となるなどリスクオンムードが優勢だった。NY市場ではダウ・S&P500・ナスダックがそろって小幅な値動きにとどまる一方、NY金は史上初めて1オンス=4917.65ドルまで上昇して最高値を更新し、ドル円は162円台後半の円安水準、米10年債利回りは5.065%まで上昇した。対中半導体輸出規制を強化する「輸出管理現代化法」はトランプ大統領が署名を見送ったまま来年1月1日に自動成立する見通しで、中国の対抗措置(レアアース規制の拡大)は依然として決まっていない。国内では経営再建中の日産自動車をホンダとトヨタがそれぞれ争奪する構図が鮮明になり、出資比率を巡る思惑的な値動きが続いている。ウクライナでは30日23時から「新年休戦」が始まり、ガザでは人質問題を巡る溝が続く。国内はきょう大納会を迎えるとともに官公庁が1月3日までの年末年始休暇に入り、来年1〜4月には食品4,100品目超の値上げが控える。スポーツでは大相撲初場所番付が発表され「北の富士」が53年ぶりに復活、高校サッカー選手権は31日に2回戦(青森山田vs飯塚など)を迎え、阪神はFAトリプル補強を完成させた。", "summary": ["東証大納会を翌日に控えた29日、日経平均は半導体株主導で808円高の6万755円まで反発、TOPIXも1.02%高。NY金は史上最高値4917ドルを更新し、ドル円は162円台後半の円安水準が続く。", "半導体輸出規制法は来年1月1日に自動成立へ向かう一方、中国の対抗策はなお不透明。経営再建中の日産を巡ってはホンダ・トヨタの争奪戦が続いている。", "ウクライナは30日23時から新年休戦、ガザは人質問題で溝が続く。国内は大相撲番付発表や高校サッカー2回戦の組み合わせ決定、阪神のFA補強完成などが話題に。"], "review": {"summary": "自動集計は1営業日後52%(489件)・5営業日後57%(468件)に改善した。日産自動車のホンダ・トヨタ出資打診を理由にした追い風は2号連続で大きく外れ、『交渉段階の報道だけでは材料にならない』という新しい教訓を加えた。一方、三菱重工業・IHIの防衛予算追い風、日本郵船・商船三井の海運追い風、資生堂・コーセーのインバウンド逆風は、いずれも複数回にわたり的中が続き、安定して使えるテーマとして定着しつつある。", "items": [{"title": "日産自動車(7201)、ホンダ・トヨタ出資打診を理由にした追い風が12/27・12/28号とも大外れ(指数比ともに-6.22%)", "why": "出資は「打診」段階にとどまり具体的な合意がなく、経営再建中であること自体への不安が売り材料として優先された。", "lesson": "交渉・打診段階の報道だけでは追い風にならない。具体的な合意(出資額・比率)が出るまで新規の追い風予想は見送る。"}, {"title": "三菱重工業(7011)・IHI(7013)、防衛予算増額を理由にした追い風が12/22号の5営業日後も的中確定(+0.60%/+1.24%)、12/26・12/28号の1日判定も的中", "why": "2027年度防衛予算の増額という業績に直結する具体的な材料が繰り返し出ており、地合いに左右されにくい安定したテーマになっている。", "lesson": "防衛装備品メーカーへの追い風は、予算増額などの具体的な報道が出た直後は比較的安定して使える。"}, {"title": "日本郵船(9101)・商船三井(9104)、12/22号の海運追い風も5営業日後の的中が確定(+4.91%/+3.67%)", "why": "ホルムズ海峡・紅海の緊張継続という材料が複数週にわたり効き続けた。", "lesson": "海運追い風は中東情勢が材料である限り週をまたいでも機能し続ける信頼度の高いテーマ。ただしカリブ海など中東以外の地政学リスクには安易に当てはめない。"}, {"title": "資生堂(4911)・コーセー(4922)、12/22号のインバウンド消費懸念を理由にした逆風も5営業日後に的中確定(-2.63%/-0.83%)", "why": "中国関連のインバウンド消費懸念は百貨店だけでなく化粧品セクターにも共通して効く材料だった。", "lesson": "「中国関連のインバウンド消費懸念」は百貨店・化粧品に共通して使える逆風テーマとして扱ってよい。"}]}, "mood": {"label": "大納会前に日経平均・TOPIXが大幅反発——地政学リスクは山積も『年末の株高』で越年", "score": 58, "text": "キューバ攻撃という新たな地政学リスクが浮上したにもかかわらず、東京市場では「経済への影響は限定的」との見方から半導体株を中心に買いが広がり、日経平均・TOPIXともに大幅反発した。6月につけた史上最高値からは1割超低い水準だが、2026年を通年では大幅高で終える見通しだ。もっとも金が史上最高値を更新し続けていることは地政学リスクと金融緩和期待への警戒がなお根強いことの裏返しでもあり、半導体規制法の自動成立(1月1日)や中国の対応、FRBの1月利上げ観測が重なる年明けは、再び神経質な展開に戻る可能性がある。"}, "markets": [{"name": "日経平均", "value": "60,755.81", "change": "+808.54 (+1.35%)", "note": "12/29(火)引け、3営業日ぶり反発", "why": "前日の米国市場で半導体株に買いが入った流れを引き継ぎ、東京エレクトロンやアドバンテストなど値がさの半導体関連株に資金が戻った。キューバ攻撃への懸念も「影響は限定的」との見方から後退した。"}, {"name": "TOPIX", "value": "3,956.62", "change": "+40.05 (+1.02%)", "note": "12/29(火)引け", "why": "半導体株だけでなく防衛関連や非鉄金属、海運などにも買いが広がり、値上がり銘柄は東証プライムの7割に達した。"}, {"name": "NYダウ", "value": "50,448.49", "change": "-33.43 (-0.06%)", "note": "12/29(月)引け", "why": "キューバ攻撃を受けた地政学リスクの高まりが重荷となったが、下落幅は小幅にとどまり高値圏を維持した。"}, {"name": "S&P500", "value": "7,418.97", "change": "+3.53 (+0.05%)", "note": "12/29(月)引け、ほぼ横ばい", "why": "地政学リスクへの警戒と薄商いの中で方向感に乏しい展開となった。"}, {"name": "ナスダック総合", "value": "24,963.30", "change": "-101.94 (-0.41%)", "note": "12/29(月)引け", "why": "半導体規制法の先行き不透明感から一部のハイテク株に利益確定売りが出た。"}, {"name": "米10年債利回り", "value": "5.065%", "change": "+0.032%", "note": "12/30未明", "why": "FRBが1月のFOMCで3会合連続の利上げに踏み切るとの観測(85%程度)が利回りを押し上げている。"}, {"name": "ドル円", "value": "162円台後半", "change": "円安基調が続く", "note": "12/30未明、一時162円73銭", "why": "日米の金利差を意識した円売りに加え、キューバ情勢を受けた「有事のドル買い」も重なっている。"}, {"name": "WTI原油", "value": "82.29ドル", "change": "+0.70 (+0.86%)", "note": "12/29、4営業日ぶり反発", "why": "中国の原油輸入量回復など需要面の材料に加え、カリブ海・黒海情勢を巡る地政学プレミアムも意識された。"}, {"name": "金", "value": "4,917.65ドル", "change": "史上最高値を更新", "note": "12/29、スポット価格", "why": "地政学リスクの同時多発とドル安、FRBの利下げ期待が重なり、初めて1オンス=4,900ドルを超えて最高値を更新した。"}, {"name": "ビットコイン", "value": "4万8,000ドル前後", "change": "量子コンピューター懸念で年間安値圏", "note": "12/29時点(約779万円)", "why": "12月上旬に浮上した「量子コンピューターが暗号技術を脅かす」との懸念で急落した後、本格的な戻りは鈍く、昨年来の高値から大きく水準を切り下げたまま年末を迎えている。"}], "stories": [{"category": "日本", "importance": 3, "region": "日本", "title": "東証大納会——日経平均は半導体主導で大幅反発、TOPIXも堅調維持して2026年の取引終了へ", "summary": "東京証券取引所は30日、2026年最後の取引日「大納会」を迎えた。前日29日の東京市場で日経平均株価は前日比808円54銭(1.35%)高の6万0755円81銭で3営業日ぶりに反発し、TOPIXも40.05ポイント(1.02%)高の3956.62で取引を終えた。", "followup": false, "detail": "日経平均は6月25日に終値ベースの史上最高値7万2366円34銭をつけたが、その後は半導体輸出規制や日銀の利上げを巡る不透明感で上下に振れ、大納会前日の水準はその高値から約16%低い。それでも2025年末からの年間上昇率は4割前後に達しており、通年では大幅高の年となる見通しだ。29日はキューバ攻撃という新たな地政学リスクが伝わったが、東京市場では「経済への影響は限定的」との見方が広がり、防衛関連のIHIが5.4%高となるなどリスクオンムードが優勢だった。31日から来年1月3日まで東証は休場し、取引は1月4日の大発会から再開する。半導体規制法の自動成立(1月1日)や中国の対応、FRBの1月利上げ観測が重なる年明けの地合いが、新年最初の焦点になる。", "why": "大納会は1年の取引を締めくくる日で、年明けの地合いを占う意味でも注目される。地政学リスクが山積する中での株高が年明けも続くかどうかが焦点。", "impact": {"up": [{"name": "IHI", "code": "7013", "reason": "航空エンジン・防衛装備品メーカー、29日は5.4%高", "detail": "キューバ攻撃を受けた地政学リスクの高まりを背景に、米国だけでなく日本の防衛関連株にも買いが入った。2027年度防衛予算の増額という業績に直結する材料も重なっており、過去の答え合わせでも防衛関連の追い風は比較的安定して機能している。ただし地合い全体が崩れる日には連れ安するリスクもある。"}, {"name": "三菱重工業", "code": "7011", "reason": "防衛装備品を幅広く手がける国内最大手の重工メーカー", "detail": "同上。IHIと並び、2027年度防衛予算の増額観測とキューバ情勢を受けた防衛関連株物色の双方が追い風材料になっている。"}], "down": []}, "sources": [{"name": "日本経済新聞", "url": "https://www.nikkei.com/article/DGXZQOFL290GBTZ21C26A2000000/"}, {"name": "ザイFX!", "url": "https://zai.diamond.jp/articles/-/501539"}, {"name": "モーニングスター(月次まとめ)", "url": "https://media.monex.co.jp/articles/-/30806"}], "sectorsRef": "防衛"}, {"category": "テクノロジー", "importance": 3, "region": "米国・中国", "title": "半導体輸出規制法、来年1月1日に自動成立へ——中国の対抗策はなお不透明、東京市場の半導体株は一転反発", "summary": "対中半導体輸出規制を強化する「輸出管理現代化法」はトランプ大統領が署名を見送ったまま、拒否権も行使しない方針のため来年1月1日に自動成立する見通し。中国商務省は法律が成立すれば対抗措置を取ると表明しているが、対米レアアース規制をどこまで広げるかの最終判断はまだ示されていない。", "followup": true, "delta": "前日28日の東京市場では法案の先行き不透明感で半導体株が売られたが、29日は一転して米国株高の流れを引き継ぎ、東京エレクトロンやアドバンテストなど値がさの半導体関連株が買い戻された。中国側の最終判断は依然示されていない。", "detail": "法案は上院全会一致・下院331対0の事実上の全会一致で可決しており、トランプ氏が拒否権を発動しても議会が再可決する構えだったため、署名はしないが拒否権も行使しないという異例の対応になった。中国は中国産レアアースを含む外国製の半導体製造装置にまで輸出規制を広げる案を検討しており、実現すれば日本やオランダの装置メーカーにも波及しうる。2025年10月に発表された同種の規制強化策は米中の貿易休戦に伴って一時停止されているが、その停止期限は2027年1月10日に迫っており、ここが次の大きな節目になる。東京市場では29日、前日までの下落から一転して値がさの半導体株に買いが戻ったが、これは法案そのものの材料が好転したというより、米国市場での半導体株高の地合いに連れたものである点には注意が必要だ。", "why": "対中半導体規制と中国の報復の応酬が長引くほど、日本の半導体製造装置・材料メーカーの事業環境やサプライチェーン全体への影響が現実味を帯びる、年末年始相場の最重要テーマ。", "impact": {"up": [{"name": "東京エレクトロン", "code": "8035", "reason": "半導体製造装置大手、29日は米国株高を受けて反発", "detail": "29日は米国の半導体株高の流れを引き継いで買われたが、法案を巡る不透明感そのものが解消したわけではない。中国のレアアース規制がどこまで広がるか次第では再び逆風に転じるリスクが大きく、方向感は定まりにくい局面が続く。"}, {"name": "アドバンテスト", "code": "6857", "reason": "半導体試験装置世界大手、同様に反発", "detail": "同上。1月1日の自動成立、その後の中国の対応次第で思惑的な値動きが続きやすい。"}], "down": []}, "sources": [{"name": "財経新聞", "url": "https://www.zaikei.co.jp/article/20261226/884528.html"}, {"name": "The Korea Times", "url": "https://www.koreatimes.co.kr/world/20261228/trump-says-he-wont-sign-chips-export-control-bill-but-it-will-become-law-without-him"}], "sectorsRef": "半導体装置"}, {"category": "地政学", "importance": 2, "region": "米国・キューバ", "title": "米国のキューバ攻撃、米議会で与野党の反発拡大——1月3日の新議会発足で軍事行動に制約も", "summary": "トランプ大統領によるキューバ攻撃を受け、米議会では与野党双方から反発が出ている。民主党のエルサイード上院議員当選者(ミシガン州)は「正当な理由がなく違法だ、戦争を宣言する権限は議会にある」と批判し、共和党のトーマス・マシー下院議員も「議会は承認していない」と異を唱えた。", "followup": true, "delta": "28日のキューバ攻撃を受け、与野党双方の議員から事前の議会承認がなかったことへの批判が相次いだ。来年1月3日の新議会発足で民主党が勢力を強めれば、予算権や委員会の監督権を通じて軍事行動への制約が強まる可能性がある。", "detail": "トランプ政権は今年1月のベネズエラ介入以降、キューバへの圧力を強めてきた経緯があり、今回の攻撃は事前の公式な脅威表明がないまま実行された。超党派の議員が事前の議会承認を求める姿勢を示しており、トランプ氏が報復を示唆するなどエスカレーションの可能性も残る中、議会の反発が実際に大統領の裁量を縛る法的措置に発展するかどうかが、年明け以降の焦点になる。", "why": "米国内での軍事行動を巡る権限争いは、トランプ政権の対外政策全般の自由度や、今後の中南米・中東政策の予見可能性に影響しうる。", "impact": {"up": [], "down": []}, "sources": [{"name": "財経新聞", "url": "https://www.zaikei.co.jp/article/20261227/884548.html"}]}, {"category": "日本", "importance": 2, "region": "日本", "title": "ホンダとトヨタが日産争奪——経営再建中の日産に出資打診、出資比率や業界再編の行方に注目", "summary": "経営再建中の日産自動車に対し、協業を進めるホンダが資本提携を含めた関係強化を打診し、株式取得についても交渉したい考えを示している。トヨタ自動車もハイブリッド車のエンジン供給などを含む提携を別途打診しており、両社による「争奪戦」の構図が鮮明になっている。", "followup": false, "detail": "ホンダは日産株式の数%程度の取得を検討しているとされる一方、トヨタは資本提携には慎重で、エンジン供給などの協業にとどめたい考えとみられる。2024年末に一度は合意しながら2025年2月に破談した両社の経営統合とは異なり、今回は出資・協業にとどまる話で、三菱自動車の参加も今のところ話題になっていない。日産株は出資比率や条件を巡る思惑で荒い値動きが続いており、12月27日・28日には好材料視された報道にもかかわらず株価が大きく下落する場面もあった。年明け以降、具体的な出資条件が固まるかどうかが焦点になる。", "why": "日本の自動車業界の勢力図に関わる大きな動きであり、日産の経営再建の行方は国内サプライチェーン全体にも影響する。", "impact": {"up": [], "down": []}, "sources": [{"name": "NHK", "url": "https://news.web.nhk/newsweb/na/nd-20261226de97918"}, {"name": "Diamond Online", "url": "https://diamond.jp/articles/-/406913"}], "sectorsRef": "自動車"}, {"category": "地政学", "importance": 2, "region": "中東", "title": "ガザ、人質問題を巡り溝続く——リーバーマン氏「遺体返還まで復興認めず」、G7は人質解放を支持", "summary": "イスラエルのリーバーマン国防相は、人質ラン・グヴィリ氏の遺体が返還されるまでガザの復興を認めないとする姿勢を維持している。ハマス側は34人の人質のうち22人の生存者解放には同意したが、残り12人の解放には応じておらず、G7外相とEU上級代表は人質の無条件解放と戦闘休止の延長を支持する声明を出した。", "followup": true, "delta": "G7・EUが人質の無条件解放と戦闘休止延長を支持する声明を発表した一方、ハマスは34人中22人の生存者解放案を提示し、イスラエル側は「生存者のみの解放」を求めて拒否するなど、交渉は依然こう着している。", "detail": "リーバーマン氏は12月22日の就任後初のガザ訪問以降、武装解除が90日以内に進まなければ大規模作戦も辞さない姿勢を崩していない。イスラエル国内では12月10日の信任投票で退陣したネタニヤフ前首相がエイゼンコット政権を「非合法」と非難し続けており、ガザ情勢そのもの以上に国内の政治対立が緊迫しているとの指摘もある。人質問題の決着が長引けば長引くほど、ガザの復興や停戦の実効性を巡る不透明感も続く。", "why": "ガザ停戦の実効性とイスラエル国内の政治的混乱は、中東情勢全体の不安定化を通じて原油価格やホルムズ海峡の緊張にも波及しうる。", "impact": {"up": [], "down": []}, "sources": [{"name": "The Times of Israel", "url": "https://www.timesofisrael.com/liberman-to-board-of-peace-if-hamas-not-disarmed-in-3-months-israel-will-do-so-by-all-means/"}]}, {"category": "地政学", "importance": 2, "region": "ウクライナ", "title": "ウクライナ・ロシア、30日23時から「新年休戦」——クリスマス休戦は双方が違反を非難し合う結果に", "summary": "ロシア国防省が発表した3回の祝日休戦のうち2回目となる「新年休戦」が、キーウ時間30日23時から来年1月1日23時まで実施される。12月23〜25日の最初の「クリスマス休戦」では、ウクライナ・ロシア双方が相手の違反を非難し合う結果に終わっており、今回の休戦がどこまで守られるかが試金石になる。", "followup": true, "delta": "28日にはゼレンスキー氏がフロリダのマールアラーゴでトランプ氏と会談し和平案の完成を目指したが、休戦そのものの遵守状況は改善しておらず、30日からの新年休戦が最初の休戦よりも守られるかが焦点に移った。", "detail": "ロシアは12月23〜25日、12月30日〜1月1日、来年1月5〜7日(ロシア正教会のクリスマス)の計3回、9日間の祝日休戦を発表しているが、最初のクリスマス休戦では双方が互いの違反を主張し合い、実効性に疑問符がついた。ウクライナ側は和平案の『最後の10%』の決着を目指しているが、安全保障の保証やドンバス・ザポリージャ原発問題など残された争点は多い。新年休戦が守られるかどうかは、年明け以降の和平交渉の行方を占う材料になる。", "why": "3年以上続く戦争の和平交渉と休戦の実効性は、エネルギー価格や欧州経済、世界的なリスク心理に直結する。", "impact": {"up": [], "down": []}, "sources": [{"name": "The Moscow Times", "url": "https://themoscowtimes.com/2026/12/24/as-christmas-truce-begins-russia-and-ukraine-trade-blame-over-ceasefire-a812609"}, {"name": "Kyiv Independent", "url": "https://kyivindependent.com/ukraine-war-latest-russia-confirms-ceasefire-for-christmas-new-year-holidays/"}]}, {"category": "経済・金融", "importance": 1, "region": "米国", "title": "米長期金利5%台で高止まり、ドル円162円台後半——FRBは1月に3会合連続利上げの観測", "summary": "米10年債利回りは29日に5.065%まで上昇し、ドル円は162円台後半の円安水準で推移している。市場は1月28日のFOMCで3会合連続の利上げが実施される確率を85%程度織り込んでいる。", "followup": true, "delta": "29日も米長期金利の高止まりとドル円162円台後半の水準が続いており、円安基調に歯止めがかかっていない。", "detail": "FRBは12月の会合でも利上げを決定しており、2027年中にさらに追加利上げを続けるとの見方が市場に広がっている。日銀が12月に政策金利を1.5%に引き上げた後も、日米の金利差が大きいままであることが円売りの主因になっている。財務省による為替介入は8月3日を最後に実施されておらず、投機筋の円売りポジションが比較的小さいことから介入の効果は限定的との指摘もある。年明けのFOMCの結果と日銀の次回会合(1月21〜22日)が、為替相場の次の節目になる。", "why": "円安は輸出企業の業績に追い風となる一方、エネルギー・食料品の輸入コスト上昇を通じて家計の負担を増やす。", "impact": {"up": [{"name": "任天堂", "code": "7974", "reason": "海外売上比率が高いゲーム大手", "detail": "ゲーム機・ソフトの海外売上はドル建てが中心で、円安が進むほど円換算の売上・利益が押し上げられやすい。ただし為替差益だけでなく新作タイトルの販売動向にも業績は左右される。"}], "down": []}, "sources": [{"name": "日本経済新聞", "url": "https://www.nikkei.com/markets/kabu/"}], "sectorsRef": "輸出関連"}], "sectors": [{"name": "半導体装置", "direction": "up", "reason": "29日は米国市場での半導体株高を引き継ぎ、東京エレクトロン・アドバンテストなど値がさ株に買いが戻った", "detail": "半導体輸出規制法そのものの不透明感が解消したわけではなく、中国のレアアース規制の着地点次第では再び逆風に転じるリスクが大きい。方向感の定まらない展開が続きそうだ。", "stocks": [{"name": "東京エレクトロン", "code": "8035", "reason": "半導体製造装置大手、29日に反発", "detail": "米国株高の流れに連れて買われたが、法案を巡る材料自体は依然不透明。"}, {"name": "アドバンテスト", "code": "6857", "reason": "半導体試験装置世界大手、同様に反発", "detail": "同上。1月1日の自動成立後の中国の対応次第で振れやすい。"}]}, {"name": "防衛", "direction": "up", "reason": "キューバ攻撃を受けた地政学リスクの高まりと、2027年度防衛予算の増額観測が重なり、防衛関連株に買いが入っている", "detail": "過去の答え合わせでも防衛装備品メーカーへの追い風は比較的安定して機能しており、業績に直結する予算増額という材料がある限り、地合いに左右されにくいテーマとして扱いやすい。", "stocks": [{"name": "IHI", "code": "7013", "reason": "航空エンジン・防衛装備品メーカー、29日は5.4%高", "detail": "キューバ情勢と防衛予算増額の双方が追い風材料になっている。"}, {"name": "三菱重工業", "code": "7011", "reason": "防衛装備品を幅広く手がける国内最大手の重工メーカー", "detail": "同上。護衛艦・ミサイル等の受注拡大が見込まれる。"}]}, {"name": "自動車", "direction": "flat", "reason": "ホンダ・トヨタが経営再建中の日産を争奪する構図となっており、出資比率や条件を巡る思惑で個別銘柄の値動きが荒く、業界全体としての方向性は見えにくい", "detail": "日産株は交渉の進展具合次第で大きく振れており、具体的な出資条件が固まるまでは新規の方向性予想は避けたい。過去にも『打診段階』の報道だけを理由にした追い風予想は大きく外れている。", "stocks": [{"name": "ホンダ", "code": "7267", "reason": "日産への出資を検討、株式数%の取得を模索とされる", "detail": "出資の規模や条件次第では収益への影響も含めて評価が分かれる。"}, {"name": "トヨタ自動車", "code": "7203", "reason": "日産とHVエンジン供給等での協業を打診、資本提携には慎重", "detail": "資本提携より協業にとどめたい意向とされ、ホンダとは温度差がある。"}]}, {"name": "輸出関連", "direction": "up", "reason": "ドル円が162円台後半まで円安が進み、海外売上比率の高い輸出企業の業績押し上げ要因として意識されやすい", "detail": "日米の金利差を背景にした円安基調は年明けも続く可能性があるが、為替介入のリスクもくすぶっており、一本調子の円安を前提にしすぎるのは禁物。", "stocks": [{"name": "任天堂", "code": "7974", "reason": "海外売上比率が高いゲーム大手", "detail": "ドル建て売上の円換算額が円安で押し上げられやすい。"}, {"name": "村田製作所", "code": "6981", "reason": "電子部品大手、海外売上比率が高い", "detail": "スマートフォン向け部品などの海外売上が円安の恩恵を受けやすい。"}]}], "topics": [{"category": "スポーツ", "title": "大相撲初場所番付発表——「北の富士」が53年ぶり復活、大の里が東横綱、旭富士が歴代最速で新入幕", "summary": "来年1月10日初日の大相撲初場所番付が発表された。西前頭12枚目に、北の若改め北の富士(八角部屋)が置かれ、53年ぶりに横綱のしこ名が復活。横綱は先場所優勝の大の里が東、9勝6敗だった豊昇龍が西となり、伊勢ケ浜部屋の旭富士は所要7場所という歴代1位のスピード記録で新入幕を果たした。", "hook": "初場所の番付、北の富士の名前が53年ぶりに復活するんやって。大の里は東横綱で3連覇に挑み、朝乃山も32場所ぶりに関脇へ復帰と見どころ満載や。", "detail": "朝乃山(高砂)は2021年9月場所以来32場所ぶりの関脇復帰で、照ノ富士以来2人目となる大復活。初日は来年1月10日で、大の里が自身初の3連覇に挑む番付となった。", "sources": [{"name": "日刊スポーツ", "url": "https://www.daily.co.jp/general/2026/12/21/0021157696.shtml"}]}, {"category": "スポーツ", "title": "全国高校サッカー選手権、31日に2回戦——前回王者・岡山学芸館vs尚志、今季プレミア王者・青森山田vs飯塚", "summary": "第105回全国高校サッカー選手権は28日の1回戦で静岡学園が明徳義塾に6-0、昌平が奈良育英に7-0と大勝するなど攻撃的な試合が目立った。31日の2回戦では前回王者・岡山学芸館が尚志と、今季プレミアリーグ王者・青森山田が飯塚とそれぞれ対戦する。", "hook": "高校サッカー、31日の2回戦で前回王者と今季プレミア王者がいきなり登場するで。紅白を見ながらでもスマホでスコアだけはチェックしときたいな。", "followup": true, "delta": "28日の1回戦終了時点では「2回戦の顔ぶれが決まった」段階だったが、組み合わせが確定し、31日の対戦カードが明確になった。", "detail": "決勝は来年1月11日、MUFGスタジアムで行われる。静岡学園・昌平のような大量得点勝利が相次いだ初日を受け、2回戦も攻撃的な展開が期待されている。", "sources": [{"name": "Yahoo!スポーツ", "url": "https://sports.yahoo.co.jp/contents/23199"}]}, {"category": "スポーツ", "title": "阪神、FAトリプル補強が完成——小島和哉・上林誠知・中川圭太に加え新助っ人ウォルナーも獲得", "summary": "阪神タイガースは12月、中日から上林誠知、ロッテから小島和哉、オリックスから中川圭太とFA3選手を獲得し、球団史上初・球界でも16年の巨人以来2例目となる「FAトリプル補強」を完成させた。外国人野手としては前ツインズのマット・ウォルナー外野手(MLB通算55本塁打)とも契約している。", "hook": "阪神、FAで3人獲得する大型補強をやってのけたで。中川圭太は関西ダービーの移籍やから、オリックスへの人的補償で誰が出るかも気になるところや。", "detail": "小島和哉は4年総額10億円超の大型契約で、球界2例目のFAトリプル補強。ウォルナーは身長193センチの左の大型打者で、指名打者での起用が有力視されている。", "sources": [{"name": "デイリースポーツ", "url": "https://daily.co.jp/tigers/2026/12/03/0021097865.shtml"}, {"name": "デイリースポーツ", "url": "https://www.daily.co.jp/tigers/2026/12/23/0021163368.shtml"}]}, {"category": "エンタメ・カルチャー", "title": "第77回NHK紅白歌合戦、あす31日放送——オープニングは懐メロメドレー、トリは紅組MISIA・白組Mrs. GREEN APPLE", "summary": "大晦日恒例の第77回NHK紅白歌合戦(31日午後7時20分〜11時45分)の曲順が発表された。オープニングでは「上を向いて歩こう」「青い珊瑚礁」「プラスティック・ラブ」「世界に一つだけの花」などの懐メロメドレーが予定され、紅組の大トリはMISIA、白組の大トリはMrs. GREEN APPLEが務める。", "hook": "紅白、オープニングから懐メロメドレーで世代を超えて盛り上がれそうやな。稲葉浩志のソロ初出場と『ちいかわ』コラボも見逃せん。", "followup": true, "detail": "B'zの稲葉浩志が特別企画でソロ初出場し、アニメ『タッチ』の主題歌を歌う。紅組の最多出場は石川さゆりで49回目。", "sources": [{"name": "mdpr", "url": "https://mdpr.jp/music/detail/4899686"}]}, {"category": "話題・トレンド", "title": "朝青龍、大晦日に7年ぶり土俵復帰——「押し出したら1000万円」企画、本人は「最後の相撲」と明言", "summary": "元横綱・朝青龍が12月31日放送のAbemaTV特別企画「朝青龍を押し出したら1000万円」で、7年ぶりに土俵に上がることが決まった。本人はこれを「最後の相撲」と明言している。", "hook": "朝青龍、大晦日にまさかの土俵復帰やって。1000万円かけた企画で『最後の相撲』って言うてるから、紅白とのザッピング候補に入れとくのもありやな。", "detail": "AbemaTVの年末特別番組として企画されたもので、かつての荒々しい取り口を知るファンの間で話題になっている。", "sources": [{"name": "AbemaTIMES", "url": "https://times.abema.tv/articles/-/3453916"}]}, {"category": "話題・トレンド", "title": "コミックマーケット、東京ビッグサイトで31日まで開催中", "summary": "同人誌即売会『コミックマーケット』が12月29日から31日にかけて東京ビッグサイトで開催されている。半世紀近い歴史を持つ世界最大級の同人誌即売会で、例年数十万人規模の来場者を集める年末恒例のイベント。", "hook": "コミケ、今日もまだやってるで。年末年始の東京の人出が増える理由のひとつでもあるから、周辺に行く用事がある人は混雑に注意しときたいな。", "followup": true, "delta": "29日の開幕から会期が進み、31日の最終日に向けて開催が続いている。", "detail": "会場周辺ではアクセス集中による混雑が例年の課題になっており、主催者側も分散入場を呼びかけている。", "sources": [{"name": "コムニコ We Love Social", "url": "https://www.comnico.jp/we-love-social/sns-trends-3q"}]}, {"category": "話題・トレンド", "title": "年末ジャンボ宝くじ、抽選はあす31日——1等7億円、前後賞合わせ10億円", "summary": "2026年末ジャンボ宝くじ(11月24日〜12月25日発売)の抽選が12月31日に行われる。1等は7億円、前後賞と合わせると最高10億円が当たる。", "hook": "年末ジャンボの抽選、明日の大晦日やで。紅白見ながら結果をチェックする人も多いんちゃうかな。", "followup": true, "detail": "1枚300円で、年末ジャンボミニ(1等・前後賞合わせ5,000万円)も同時発売されている。", "sources": [{"name": "宝くじ情報サイト", "url": "https://www.ne.jp/asahi/bet/more/program/jumbo/yearend.htm"}]}, {"category": "話題・トレンド", "title": "ビットコイン、量子コンピューター懸念で年間安値圏——昨年来高値から大きく水準切り下げ", "summary": "ビットコインは12月上旬、「量子コンピューターが暗号資産の暗号技術を脅かしかねない」との懸念が再燃して急落し、一時4万5000ドル台まで下落した。年末にかけても本格的な戻りは鈍く、29日時点でも4万8000ドル前後と、2025年末からの高値圏からは大きく水準を切り下げたままになっている。", "hook": "ビットコイン、年末にかけて『量子コンピューターに将来解読されるかも』という話で急落したまま戻りきれてへんのやって。AIの次は量子コンピューターがお金の世界を揺らす番、って考えるとちょっと『へえ』な話やな。", "detail": "発端は12月2日、米NSA(国家安全保障局)が国家安全保障システムの「耐量子暗号」への移行加速を求める勧告を出したこと。実際にどの資産も盗まれたわけでも、量子コンピューターが暗号鍵を解読したわけでもない『懸念先行』の値動きだったが、暗号資産市場全体では24時間で約2,000億ドルが流出したとされる。", "sources": [{"name": "The Motley Fool", "url": "https://www.fool.com/investing/2026/12/03/is-the-quantum-scare-a-reason-to-sell-bitcoin"}]}, {"category": "社会・くらし", "title": "年末寒波、北海道で記録的大雪——札幌の路面電車10年ぶり全線運休、新千歳発着81便欠航", "summary": "12月26日、今シーズン最強寒波が北海道を襲い、札幌の24時間降雪量が44センチに達して12月の観測記録を更新した。路面電車は10年ぶりに全線運休し、JR北海道では488本の列車が運休、新千歳空港では81便が欠航した。", "hook": "北海道の大雪、路面電車が10年ぶりに全線運休するレベルやったみたいやで。年末年始に北海道へ帰省・旅行の人は、まだしばらく交通情報をこまめにチェックした方がええな。", "followup": true, "delta": "前日までの「年末寒波に警戒」という予報段階から、実際に札幌で観測史上の大雪となり、交通網への影響が具体的な数字で明らかになった。", "detail": "高速道路では米子道・鳥取道・上信越道など複数の路線で通行止めが発生し、冬タイヤ・チェーン規制も広い範囲で実施されている。1月2〜3日の箱根駅伝の頃にも再び強い寒気が南下する見込みで、帰省・初売りの買い出しは早め早めの行動が呼びかけられている。", "sources": [{"name": "中央社(台湾)", "url": "https://www.cna.com.tw/news/aopl/202612260173.aspx"}]}, {"category": "サイエンス・健康", "title": "インフルエンザ流行拡大——帰省・忘年会シーズンと重なり複数県で警報基準に迫る", "summary": "全国的にインフルエンザの患者報告数が増加しており、香川県など複数の県で「流行注意報」の基準を超えている。年末年始の帰省ラッシュや忘年会・新年会シーズンと重なり、さらなる感染拡大が懸念されている。", "hook": "年末年始の人の動きが増える時期に合わせて、インフルエンザもじわじわ広がっとるみたいやから、帰省先でも手洗い・うがいは続けときたいな。", "followup": true, "detail": "香川県は定点医療機関あたりの報告数が基準値10.0人を超える11.3人となり『流行注意報』を発令。鹿児島・高知など他県でも警報基準に近い報告が相次いでいる。", "sources": [{"name": "香川県", "url": "https://www.pref.kagawa.lg.jp/kansensyo/influ2026.html"}]}], "trivia": {"label": "今日は何の日", "title": "「地下鉄記念日」——1927年のきょう、東洋初の地下鉄が上野〜浅草間で開業", "text": "12月30日は、1927年のこの日に日本初(東洋初)の地下鉄が東京の上野〜浅草間(約2.2km)で開業したことにちなむ「地下鉄記念日」。運賃は10銭均一で、現在の東京メトロ銀座線にあたる。所要時間はわずか4分50秒だったが、開業初日には物珍しさから2〜3時間待ちの行列ができたと伝えられている。ちょうど東証が大納会を迎え1年の取引を締めくくる今日、約100年前に新しい移動の形が始まった日でもある。"}, "world": {"intro": "キューバを巡る米議会の反発、日産争奪戦、年明けの休戦——越年を控えた世界の対立と交渉が、それぞれ次の節目に向かっている一日。", "items": [{"region": "北米", "country": "アメリカ", "flag": "🇺🇸", "title": "キューバ攻撃を巡り米議会の反発拡大——与野党双方が『議会軽視』を批判", "original": "Trump's strikes on Cuba draw reproach, cheers from lawmakers", "summary": "トランプ大統領によるキューバ攻撃を受け、米議会では与野党双方から批判が出ている。民主党のエルサイード上院議員当選者は「正当な理由がなく違法だ」と述べ、共和党のトーマス・マシー下院議員も「議会は承認していない」と異を唱えた。", "local": "保守系メディアは攻撃の正当性を強調しつつも議会軽視への懸念を伝える一方、民主党系メディアは大統領の単独軍事行動の既成事実化そのものを問題視しており、与野党双方のメディアが『手続き』を争点に報じている。", "detail": "民主党は来年1月3日に多数派を握る新議会で、予算権や委員会監督権を通じてさらに強い制約をかける構えで、トランプ氏は報復があれば即応する姿勢を崩していない。議会の反発が実際に大統領の裁量を縛る法的措置に発展するかが、年明け以降の焦点になる。", "watch": true, "delta": "前日は『キューバ側の反応』が焦点だったが、29日には米議会内での与野党双方からの批判の広がりがより明確になった。", "sources": [{"name": "財経新聞", "url": "https://www.zaikei.co.jp/article/20261227/884548.html"}]}, {"region": "中南米", "country": "ベネズエラ", "flag": "🇻🇪", "title": "トランプ氏、ベネズエラ産原油の『完全封鎖』を指示——マドゥロ氏は徹底抗戦、ロシアは支持表明", "original": "Trump orders 'total and complete blockade' of all sanctioned oil tankers entering and leaving Venezuela", "summary": "トランプ大統領は制裁対象のベネズエラ産原油タンカーについて「完全かつ全面的な封鎖」を指示した。マドゥロ大統領は「ベネズエラは誰の植民地にもならない」と徹底抗戦の構えを示し、ロシアのラブロフ外相はベネズエラへの支持を表明した。", "local": "チャビスモ(チャベス主義)系メディアは封鎖を『海賊行為』だと非難し国民の結束を訴える一方、国外の独立系メディアはすでにハイパーインフレ下にある経済がさらに悪化する懸念を強調しており、国内外の論調が大きく異なる。", "detail": "12月10日には190万バレルを積んだタンカーが拿捕され、マドゥロ氏はこれを「犯罪的な海賊行為」と非難した。封鎖はマドゥロ政権の主要な外貨収入源である原油輸出を狙い撃ちにしたもので、年内に迫るハイパーインフレでの決算と相まって、同政権の経済基盤を一段と追い詰めている。キューバへの軍事攻撃と合わせ、カリブ海を巡る米国の圧力は複数の正面で強まっている。", "sources": [{"name": "Telemundo", "url": "https://www.telemundo.com/noticias/noticias-telemundo/internacional/trump-ordena-un-bloqueo-total-y-completo-de-todos-los-buques-petrolero-rcna249614"}, {"name": "El Tiempo", "url": "https://www.eltiempo.com/mundo/venezuela/nicolas-maduro-pide-no-a-la-guerra-mientras-promete-mantener-exportacion-petrolera-tras-bloqueo-de-estados-unidos-3517884"}]}, {"region": "欧州", "country": "ドイツ", "flag": "🇩🇪", "title": "メルツ独首相、歴史的不人気——88%が「不満」、AfDが与党連合に大差で先行", "original": "ZDF-Politbarometer: Unzufriedenheit mit Bundeskanzler Merz", "summary": "世論調査会社フォルザの調査で、メルツ独首相の仕事ぶりに「不満」と答えた回答者が88%に達し、「満足」はわずか11%にとどまった。政党支持率でもAfD(ドイツのための選択肢)が29%まで伸ばし、メルツ氏の統一会派(CDU/CSU)の19%を大きく上回っている。", "local": "独メディアは今年9月の州議会選での連立与党の歴史的敗北以降の危機が続いていると報じており、YouGov調査では回答者の37%が『連立政権が任期満了まで持たない』と予想するなど、政権の先行きへの悲観論が強まっている。", "detail": "CDU/CSUとSPDによる連立政権は発足から1年あまりで深刻な危機に直面しており、仮に今選挙があってもCDU/CSUとSPDの合計では過半数に届かない計算になる。移民・経済政策を巡る対応への不満が、極右政党躍進の背景にあるとみられる。", "sources": [{"name": "ZDFheute", "url": "https://www.zdfheute.de/politik/deutschland/politbarometer-kanzler-merz-unzufriedenheit-projektion-100.html"}, {"name": "Heidelberg24", "url": "https://www.heidelberg24.de/politik-und-wirtschaft/umfrage-tief-fuer-merz-experte-und-seehofer-ueben-scharfe-kritik-zr-94655064.html"}]}, {"region": "ロシア・旧ソ連", "country": "ウクライナ", "flag": "🇺🇦", "title": "30日23時から『新年休戦』——最初のクリスマス休戦は双方が違反を非難し合う結果に", "original": "As Christmas truce begins, Russia and Ukraine trade blame over ceasefire", "summary": "ロシアが発表した3回の祝日休戦のうち2回目となる『新年休戦』が、30日23時から来年1月1日23時まで実施される。12月23〜25日の最初の『クリスマス休戦』は、ウクライナ・ロシア双方が相手の違反を主張し合う結果に終わった。", "local": "キーウ側は『宣言された休戦の裏で攻撃はむしろ激化した』と不信感を隠さない一方、モスクワ側は『休戦はおおむね守られている』と楽観的な見方を示しており、現場の実態を巡る認識の隔たりが埋まっていない。", "detail": "28日にはゼレンスキー氏がフロリダのマールアラーゴでトランプ氏と会談し、20項目の修正和平案の完成を目指したが、休戦の遵守状況そのものは改善していない。安全保障の保証やドンバス・ザポリージャ原発問題など残された争点は多く、30日からの休戦が最初の休戦より守られるかが次の試金石になる。1月5〜7日にはロシア正教会のクリスマス休戦も予定されている。", "japan": "G7の一員として対ロシア制裁を続ける日本にとって、和平交渉と休戦の実効性は今後のエネルギー・穀物市場や対ロ外交方針の判断材料になる。", "watch": true, "delta": "前日は『ゼレンスキー氏とトランプ氏の会談』が焦点だったが、29日から30日にかけては休戦そのものの実効性と、新年休戦を控えた双方の出方に焦点が移った。", "sources": [{"name": "The Moscow Times", "url": "https://themoscowtimes.com/2026/12/24/as-christmas-truce-begins-russia-and-ukraine-trade-blame-over-ceasefire-a812609"}, {"name": "Kyiv Independent", "url": "https://kyivindependent.com/ukraine-war-latest-russia-confirms-ceasefire-for-christmas-new-year-holidays/"}]}, {"region": "中東", "country": "イスラエル・パレスチナ", "flag": "🇮🇱", "title": "ガザ人質問題、G7が無条件解放を支持——ハマスは34人中22人の解放案、イスラエルは拒否", "original": "Hamas approves list of 34 Israeli hostages for ceasefire negotiations", "summary": "G7外相とEU上級代表は、ハマスに拘束されている全人質の無条件解放と現在の戦闘休止の延長を支持する声明を発表した。ハマスは34人の人質のうち生存者22人の解放には同意したが、残る12人の解放には応じておらず、イスラエル側は『生存者のみの解放』を求めて拒否している。", "local": "イスラエル側メディアはリーバーマン国防相の『遺体返還まで復興認めず』という強硬姿勢を一貫した路線として伝える一方、アラブ・パレスチナ系の論調は、復興を人質問題と引き換えにする姿勢がガザ住民の生活再建をさらに遅らせていると批判的に報じている。", "detail": "リーバーマン氏は12月22日の就任後初のガザ訪問以降、武装解除の最後通告(90日以内)を維持しており、進展がなければガザ市の再占領を含む大規模作戦も辞さない構えとされる。イスラエル国内では12月10日の信任投票で退陣したネタニヤフ前首相がエイゼンコット政権の正当性を否定し続けており、ガザ情勢以上に国内の政治対立が緊迫しているとの指摘もある。", "watch": true, "delta": "前日までの『90日以内の武装解除』『遺体返還まで復興認めず』という最後通告に加え、29日にはG7・EUの声明と、ハマスの部分的な解放案という交渉の具体的な動きが新たに出てきた。", "sources": [{"name": "The Times of Israel", "url": "https://www.timesofisrael.com/liberman-to-board-of-peace-if-hamas-not-disarmed-in-3-months-israel-will-do-so-by-all-means/"}, {"name": "Yahoo News", "url": "https://www.yahoo.com/news/hamas-approves-list-34-israeli-205930735.html"}]}, {"region": "アフリカ", "country": "ナイジェリア", "flag": "🇳🇬", "title": "ティヌブ大統領、2027年度予算案を国会に提出——治安悪化と財政再建の両立が最大の課題", "original": "Tinubu to present 2027 budget on 29 December", "summary": "ティヌブ大統領は12月29日、国会両院合同会議で2027年度予算案を提出した。ナイジェリアは2026年、武力紛争による死者数で世界2番目に多い国になったとされ、治安悪化への対応と財政再建の両立が最大の政治課題になっている。", "local": "ナイジェリア国内メディアは治安悪化と物価高を『暮らしを直撃する二大問題』と位置づけて報じており、ザムファラ州では盗賊による住民避難も続くなど、予算の中身以上に治安の実態そのものへの関心が高い。", "detail": "ティヌブ政権は燃料補助金の復活を拒否する姿勢を崩しておらず、歳出の中身は治安対策費と債務返済に重点が置かれるとみられる。ザムファラ州の非公式避難民キャンプでは女性・子ども30人超が盗賊の襲撃で避難するなど、予算提出の裏側でも治安悪化が進行している。", "sources": [{"name": "CRISP Nigeria", "url": "https://crispng.com/nigeria-morning-wrap-december-23-2026/"}]}, {"region": "アフリカ", "country": "南アフリカ", "flag": "🇿🇦", "title": "検察トップ経験者が汚職調査委員会で初証言——ヨハネスブルグでは与党間の連立協議も難航", "original": "Shamila Batohi testifies at the Madlanga Commission of Inquiry", "summary": "南アフリカの元検察トップ、シャミラ・バトヒ氏が『マドランガ委員会』の汚職調査で初めて証言に立った。一方ヨハネスブルグ・ツワネ両市ではANCとActionSAの連立協議が合意文書に至らないまま難航しており、与党間の足並みの乱れが続いている。", "local": "南ア国内メディアは、検察・警察幹部の汚職疑惑を追及する委員会の進展に高い関心を寄せる一方、地方都市の連立不成立については『統治能力そのものへの疑問』として論じる向きもある。", "detail": "マドランガ委員会は警察・検察内部の汚職疑惑を巡って設置された調査機関で、バトヒ氏の証言は制度の内側からの初めての具体的な証言として注目されている。民主同盟(DA)の党首選でも想定外の対抗馬が浮上するなど、与党連合全体で指導部を巡る不安定さが目立っている。", "sources": [{"name": "Daily Maverick", "url": "https://www.dailymaverick.co.za/category/politics"}]}, {"region": "南アジア", "country": "インド", "flag": "🇮🇳", "title": "インド国会冬季会期、30日に閉幕——EU・FTAへの農民の反発は収まらず", "original": "Parliament winter session from December 21 to 30", "summary": "インド国会の冬季会期(12月21日〜30日)がきょう30日に閉幕する。12月16日に署名された印EU自由貿易協定(FTA)を巡っては、農民団体サムユクタ・キサン・モルチャ(SKM)が『経済的植民地化』だとする反発を強めており、来年2月12日の全国ゼネストに向けた動員が続く。", "local": "与党はFTAによる繊維など労働集約型産業の対EU輸出拡大の利点を強調する一方、SKMはEUの手厚い農業補助金にインドの零細農家が対抗できないと主張しており、与野党・農民団体の溝は会期閉幕後も埋まらないままになる見通し。", "detail": "印EU FTAは交渉開始から約20年を経て署名されたもので、99.5%の輸出品目で段階的な関税撤廃が見込まれる。モディ首相は国会審議で『貿易協定は農家の利益になる』と反論したが、SKMは態度を変えておらず、対立の舞台は来年2月のゼネストに移る。デリーでは冬場の大気汚染も例年どおり深刻化しており、生活環境面でも政権への不満の種になっている。", "watch": true, "delta": "前日までの『会期中の平行線』から、30日の会期閉幕という具体的な区切りを迎えた。FTAを巡る対立の舞台は、国会から来年2月のゼネストへと移っていく。", "sources": [{"name": "Deccan Herald", "url": "https://www.deccanherald.com/india/parliament-winter-session-from-december-21-to-30-4242330"}]}, {"region": "東南アジア", "country": "フィリピン", "flag": "🇵🇭", "title": "比国会、7.2兆ペソの2027年度予算を抗議の中で可決——特定議員への巨額配分に批判", "original": "Amid protests, 2027 budget ratified; Sandro gets P49 billion", "summary": "フィリピン上下院は12月23日、7.2兆ペソ(約17兆円)規模の2027年度国家予算案の両院協議会報告書を可決した。一部野党・市民団体が抗議する中での採決となり、特定の議員関連予算に490億ペソが配分されたことへの批判が噴出している。", "local": "現地メディアは、2026年に表面化した洪水対策予算を巡る大規模な汚職スキャンダルの記憶が生々しい中での今回の予算配分に『教訓が生かされていない』との批判的な論調を強めている。", "detail": "フィリピンでは2026年、治水事業を巡る巨額の汚職疑惑が政権を揺るがし、議員への裁量的な予算配分のあり方自体が問題視されてきた。今回の2027年度予算でも同様の構図が懸念されており、マルコス大統領の署名を経て成立する見通しだが、野党や市民社会からは透明性を求める声が続いている。", "sources": [{"name": "Philstar", "url": "https://www.philstar.com/headlines/2026/12/24/2578821/amid-protests-2027-budget-ratified-sandro-gets-p49-billion"}, {"name": "Manila Bulletin", "url": "https://mb.com.ph/2026/12/23/senate-ratifies-72-t-national-budget-for-2027"}]}, {"region": "東アジア", "country": "韓国", "flag": "🇰🇷", "title": "趙喜大・大法院長の弾劾を巡り与野党対立——一括処理予定の『日没法案』8件も処理不透明に", "original": "曺 탄핵 후폭풍에 여야 대치 장기화…연말 정국 경색", "summary": "韓国では趙喜大・大法院長(最高裁長官)の弾劾訴追を巡って与野党の対立が続いており、与党『共に民主党』が29日の本会議で年末に失効する『日没法案』8件と海外派兵延長同意案4件の一括処理を目指す一方、野党『国民の力』は弾劾に反発してフィリバスター(無制限討論)を続ける構えを崩していない。", "local": "与党系メディアは弾劾は司法の独立性を守るための正当な手続きだと主張する一方、野党系メディアは弾劾を『司法府への政治介入』だと位置づけており、法案処理そのものより弾劾の是非に報道の焦点が当たっている。", "detail": "国民の力は、趙大法院長の弾劾訴追の取り消しを求める決議案を本会議に上程すれば日没法案のフィリバスターを撤回すると条件を示しており、与党がこれに応じるかが焦点。日没法案が年内に延長処理されなければ、農業者・漁業者や伝貰(チョンセ)詐欺被害者向けの税優遇などが失効し、国民生活に実害が及ぶ可能性がある。", "sources": [{"name": "ニューシス", "url": "https://www.newsis.com/view/NISX20261227_0003924851"}]}, {"region": "東アジア", "country": "中国", "flag": "🇨🇳", "title": "中国、対米半導体規制法の自動成立を注視——レアアース規制の最終判断はなお示さず", "original": "China could restrict rare earth exports if US passes new chip controls", "summary": "米国の『輸出管理現代化法』が来年1月1日に自動成立する見通しとなる中、中国商務省はあらためて『断固たる対抗措置』を取ると表明した。中国産レアアースを含む外国製の半導体製造装置にまで輸出規制を広げる案が検討されているが、最終決定にはまだ至っていない。", "local": "中国国営メディアは米国の規制強化を『覇権主義的』だと批判する論調を強めており、法案が大統領の署名なしに成立する異例の経緯についても『米国内の対中強硬論の根深さの表れ』だと伝えている。", "detail": "2025年10月に発表された同種の規制強化策は米中の貿易休戦に伴って一時停止されているが、その停止期限は2027年1月10日に迫っている。レアアース規制が半導体製造装置にまで及べば、日本・オランダの装置メーカーにも波及する可能性があり、1月1日の自動成立後、北京がどこまで踏み込むかが焦点になる。", "japan": "中国の対米レアアース規制が半導体製造装置にまで及べば、日本の装置・部品メーカーのサプライチェーンにも波及しうる。", "watch": true, "delta": "前日までの『トランプ氏の署名見送り』という米側の動きに続き、29日は中国側の対応検討状況(1月10日の貿易休戦停止期限)がより具体的に浮かび上がった。", "sources": [{"name": "SCMP", "url": "https://scmp.com/economy/china-economy/article/3378024/china-could-restrict-rare-earth-exports-if-us-passes-new-chip-controls-analyst"}]}]}, "usa": {"intro": "キューバとベネズエラを巡る軍事的な緊張の裏で、アメリカの暮らしの現場では『会社員からAIの先生へ』という転身と、節約を『誇る』新しいお金の価値観が広がる年の瀬。", "items": [{"category": "仕事・お金", "place": "全米", "title": "採用大手ハンドシェイクが『AI訓練会社』に転身——年間売上高1,000億円規模に急成長", "summary": "大学生向け採用プラットフォーム大手ハンドシェイクは2025年、AIモデルの訓練データ提供事業に転換した。年換算の売上高は年初の約5億5,000万ドルから4月には10億ドルを突破し、わずか数カ月で倍増した。", "how": "ハンドシェイクに登録する学生・若手専門人材が、AI企業からの依頼でモデルの回答評価や専門知識の提供作業を請け負い、時給ベースの報酬を得る。企業側はハンドシェイクを通じて多様な専門性を持つ人材に一括してアクセスできる。", "why": "AIモデルの精度向上には人間による評価データが欠かせない一方、従来型の採用支援事業だけでは成長が頭打ちになっていたため、既存の人材ネットワークをAI訓練データ事業に転用する動きが広がっている。", "detail": "同様の事業を手がけるMercorは3万人超の契約者に1日400万ドル超を支払っており、専門職には時給200ドルを提示する例もある。Datacurveのように『バウンティハンター方式』で熟練エンジニアに複雑なデータセット作成を依頼するスタートアップも登場するなど、採用・データ労働の境界があいまいになりつつある。", "japan": "日本でも人材サービス大手がAI関連事業に参入する動きはあるが、採用プラットフォームそのものがAI訓練データ事業に全面転換する例はまだ見られない。", "sources": [{"name": "TechCrunch", "url": "https://techcrunch.com/2025/10/29/how-ai-labs-use-mercor-to-get-the-data-companies-wont-share/"}]}, {"category": "暮らし・消費", "place": "全米", "title": "ペットシッターとTikLokライブ転売が『いま一番伸びている副業』に", "summary": "ペットシッティングが全米10州のトレンド検索の約22%を占め、最も伸びている副業になっている。TikTok・Whatnot・Palmstreetなどのライブ配信で収集品や人気商品を売る『ライブ転売』も、1回の配信で5桁・6桁ドルの売上を稼ぐ出品者が出るほど盛り上がっている。", "how": "ペットの一時預かりを仲介アプリでマッチングし利用者から直接報酬を得るほか、ライブ配信では視聴者がその場で商品を購入し、配信者はプラットフォームを通じて代金を受け取る。", "why": "物価高と住宅コストの上昇を背景に副業そのものが『生活の必需品』化する中、在宅ででき、かつ動画映えする副業にTikTok世代の関心が集まっている。", "detail": "デジタル商品の販売は前年比75%増、オンライン家庭教師は54%増と急伸しており、米国の労働者の4割近くが何らかの副業を持つとされる。副業の平均月収はここ数年で大きく伸びているが、収入の不安定さや税務処理の煩雑さを指摘する声もある。", "japan": "日本でもペットシッターのマッチングサービスはあるが、ライブ配信での転売や副業探しのトレンド検索といった規模にはまだ達していない。", "sources": [{"name": "PYMNTS", "url": "https://www.pymnts.com/the-weekender/2026/the-side-hustle-has-entered-its-weird-era/"}]}, {"category": "カルチャー・SNS", "place": "全米", "title": "『マネーマキシング』——Z世代が倹約を『かっこいい』と公言する新トレンド", "summary": "SNSでは支出を切り詰める様子をあえて公開する『マネーマキシング』や『ラウドバジェティング(大声で予算宣言)』がZ世代の間で広がっている。従来の『FIRE(早期リタイア)』志向とは異なり、節約そのものを恥じずに発信する姿勢が特徴。", "how": "直接のお金のやり取りはないが、予算管理の様子を撮影した動画の再生数がインフルエンサーの収益やブランド案件につながるため、倹約を『見せる』こと自体が収益機会になっている。", "why": "物価高で将来設計が立てにくくなる中、Z世代は『節約を隠す』よりも『節約を共有してお互いを励まし合う』方向に価値観をシフトさせている。", "detail": "家族でストリーミングサービスのアカウントを共有する、少数の質の良い服だけを持つ『カプセルワークロープ』を実践するなど、具体的な倹約行動がTikTok上で共有されている。一方で『支出を見せびらかす』従来型の消費文化との対比が指摘されてもいる。", "japan": "日本の『節約系YouTuber』文化とも近い現象で、SNSを通じた倹約の『見える化』は日本の若年層にも広がりやすいテーマだと言える。", "sources": [{"name": "Newsweek", "url": "https://www.newsweek.com/rich-girl-habits-need-transform-finances-2026-11284317"}]}, {"category": "社会", "place": "全米", "title": "年末年始の『孤独』、AIコンパニオンアプリが受け皿に——効果を巡る議論は平行線", "summary": "ホリデーシーズンに孤独や憂うつを感じると答えた米国人は61%に上るとの調査がある中、Character.AIやReplikaなどのAIコンパニオンアプリの利用者は週間2,000万人規模に達している。AIコンパニオンアプリの数は2022年からの3年余りで7倍に増えた。", "how": "無料・課金混在のアプリビジネスで、ユーザーは会話相手としてAIキャラクターと日常的にやり取りする。企業側は利用時間や課金機能で収益を得る。", "why": "物価高や人間関係の希薄化でホリデーシーズンの孤独感を訴える人が増える一方、24時間いつでも『話し相手』になってくれるAIへの需要が高まっている。", "detail": "ハーバード・ビジネス・スクールの研究では、AIコンパニオンとの会話が人間との会話と同程度に孤独感を和らげたとの結果が出た一方、別の調査では『チャットボットは孤独や抑うつの悩みに対してむしろ害になる』と考える米国人の方が多いとの結果も出ており、効果を巡る評価は割れている。未成年への影響を巡る訴訟も相次いでいる。", "japan": "日本でもAIキャラクターとの対話アプリは広がりつつあるが、ホリデーシーズンの孤独対策として明確に位置づけられる段階には至っていない。", "sources": [{"name": "APA Monitor", "url": "https://www.apa.org/monitor/2026/01-02/trends-digital-ai-relationships-emotional-connection"}]}, {"category": "暮らし・消費", "place": "ニューヨーク", "title": "ターゲット、体験型の新コンセプト店をソーホーに開業——買い物を『イベント化』", "summary": "小売大手ターゲットは12月9日、ニューヨークのソーホー地区に新しいコンセプト店を開業した。従来の店舗とは異なり、体験ゾーンや季節ごとのイベント、カフェを組み合わせた『デザイン主導の未来像』を打ち出している。", "how": "通常の商品販売に加え、店内でのイベントやポップアップ企画を通じて来店自体を楽しんでもらい、SNSでの話題化を通じてブランドへの関心を高める狙い。", "why": "ネット通販の普及で実店舗の存在意義が問われる中、小売各社は『そこに行く理由』を作るための体験型店舗に力を入れている。", "detail": "オフプライス大手TJマックスも『マックシニスタ・エクスプレス』という2階建てバスで熱心なファンを複数店舗の買い物ツアーに招待する企画を展開するなど、体験や参加意識を重視したマーケティングが広がっている。", "japan": "日本でも百貨店や専門店がイベント型の売り場づくりに力を入れる動きはあるが、米国ほど『買い物自体をイベント化する』規模感には至っていない。", "sources": [{"name": "PYMNTS", "url": "https://www.pymnts.com/?p=3307217"}]}]}, "changes": [{"when": "12月29日から1月3日まで", "title": "官公庁は法律で定められた年末年始休暇に——銀行・行政窓口の対応に注意", "detail": "1873年(明治6年)制定の法律により、12月29日から1月3日までが官公庁の休日と定められている。", "more": "銀行振込の着金や行政手続きの受付は年末年始で止まる窓口が多く、年内に用事を済ませられなかった人は1月4日以降の対応になる点に注意。"}, {"when": "今日30日", "title": "東証大納会——2026年最後の取引日、31日から1月3日まで休場", "detail": "東京証券取引所は12月30日に大納会を迎え、翌31日から来年1月3日まで休場する。", "more": "大納会特有の薄商いの中、半導体規制法案の自動成立期限(1月1日)を控えた思惑的な値動きが出やすい。来年の取引開始は1月4日の大発会。"}, {"when": "2027年1月1日から順次", "title": "食品1,620品目が値上げ——山崎製パン4.7%・明治HDなど", "detail": "帝国データバンクの集計では2027年1〜4月に4,144品目の食品価格改定が予定され、うち1,620品目が1月に集中する。パン類が1,010品目と全体の6割超を占める。", "more": "輸入小麦の政府売り渡し価格が12%上昇したことなどが主因。2027年4月に予定される食品の消費税減税(8%→1%)をにらみ、各社が年明け早々に価格を見直す動きとみられる。家計への影響は当面続くため、まとめ買いや特売のタイミングを見極めたい。"}], "glossary": [{"term": "輸出管理現代化法", "desc": "米国が対中半導体輸出の管理を強化するために議会が可決した包括法。大統領の署名か拒否権行使、またはその不行使による自然成立を経て法律になる。"}, {"term": "レアアース", "desc": "ハイテク製品や磁石に使われる希少な金属元素の総称。中国が世界生産の大半を握り、外交上の交渉材料として使われることがある。"}, {"term": "戦争権限法", "desc": "米大統領が議会の事前承認なしに武力行使することを制限する米国の法律。キューバ攻撃を巡り民主党が発動を検討している。"}, {"term": "大納会", "desc": "証券取引所のその年最後の取引日のこと。東京証券取引所は例年12月30日。"}, {"term": "TOPIX", "desc": "東証株価指数。東証プライム市場等に上場する銘柄全体の時価総額をもとに算出する株価指数で、日経平均より市場全体の実態を表しやすいとされる。"}, {"term": "人的補償", "desc": "プロ野球でFA(フリーエージェント)選手を獲得した球団が、選手を放出した球団に対して別の選手で補償する制度。"}, {"term": "番付", "desc": "大相撲の力士の地位を表す一覧表。横綱を頂点に、大関・関脇・小結・前頭などの階級で構成される。"}, {"term": "量子コンピューター", "desc": "従来のコンピューターとは全く異なる原理で計算する次世代のコンピューター。実用化が進めば現在の暗号技術を破る可能性があるとされ、懸念も呼んでいる。"}, {"term": "マネーマキシング", "desc": "倹約や予算管理の様子をあえてSNSで公開し、節約そのものを『かっこいい』こととして楽しむ米国の若者文化。"}, {"term": "両院協議会", "desc": "上院と下院で異なる議決をした法案の内容をすり合わせるための協議機関。フィリピンなど二院制の国で予算案の最終調整に使われる。"}], "calendar": [{"date": "12/30", "event": "東証大納会／ロシア・ウクライナの新年休戦開始(23時〜1/1 23時)／インド国会冬季会期閉幕", "note": "", "detail": "2026年最後の取引日。31日〜1月3日は休場。新年休戦が最初のクリスマス休戦より守られるかが焦点。"}, {"date": "12/31", "event": "紅白歌合戦放送／年末ジャンボ宝くじ抽選(1等7億円)／高校サッカー2回戦／朝青龍が7年ぶり土俵復帰", "note": "", "detail": "紅組大トリMISIA、白組大トリMrs. GREEN APPLE。高校サッカーは青森山田vs飯塚など。"}, {"date": "1/1", "event": "天皇杯サッカー決勝(MUFGスタジアム)／半導体輸出規制法案の自動成立期限", "note": "", "detail": "G大阪が2年ぶりの優勝を狙う。トランプ氏が署名も拒否権行使もしなければこの日に自動成立する。"}, {"date": "1/2〜3", "event": "箱根駅伝", "note": "", "detail": "早稲田が16年ぶり3冠に王手、青学は原晋監督が今大会限りで退任。大雪・寒波にも注意。"}, {"date": "1/4", "event": "東証大発会", "note": "", "detail": "2027年最初の取引日。"}, {"date": "1/6〜9", "event": "CES2027(米ラスベガス)", "note": "", "detail": "AIハードウェアとヒューマノイドロボットが最大の目玉。"}, {"date": "1/10", "event": "大相撲初場所初日", "note": "", "detail": "横綱大の里が自身初の3連覇に挑む。北の富士が53年ぶりに新しこ名で土俵入り。"}, {"date": "1/10", "event": "中国のレアアース規制一時停止の期限", "note": "", "detail": "米中貿易休戦に伴う規制停止の期限。延長されるか、中国が対抗措置に踏み切るかが焦点。"}, {"date": "1/下旬", "event": "FRB、FOMCで追加利上げを協議", "note": "", "detail": "市場は1月会合での利上げを85%程度織り込んでいる。実現すれば3会合連続の利上げ。"}, {"date": "1/21〜22", "event": "日銀金融政策決定会合", "note": "", "detail": "12月の利上げ(1.5%)後、さらなる利上げがあるかが焦点。"}, {"date": "2/12", "event": "インド、農民団体SKMが全国ゼネストを計画", "note": "", "detail": "印EU自由貿易協定への反発が背景。"}, {"date": "3/9", "event": "井上尚弥、東京ドームでWBC世界フェザー級王者キャリントンに挑戦", "note": "", "detail": "実現すれば日本男子初の5階級制覇に向けた一歩。"}], "weather": {"fetched": "05:25", "places": [{"name": "貝塚市", "days": [{"label": "今日", "wd": "水", "date": "2026-12-30", "text": "くもり", "icon": "☁️", "tmax": 9, "tmin": 6, "pop": 0, "umbrella": "傘はいらなそう", "clothes": "コート必須の寒さ"}, {"label": "明日", "wd": "木", "date": "2026-12-31", "text": "雨", "icon": "🌧️", "tmax": 11, "tmin": 6, "pop": 100, "umbrella": "傘を持って出かけましょう", "clothes": "ジャケットやセーターを"}, {"label": "1/1", "wd": "金", "date": "2027-01-01", "text": "小雨", "icon": "🌦️", "tmax": 12, "tmin": 4, "pop": 98, "umbrella": "傘を持って出かけましょう", "clothes": "ジャケットやセーターを"}, {"label": "1/2", "wd": "土", "date": "2027-01-02", "text": "小雨", "icon": "🌦️", "tmax": 6, "tmin": 3, "pop": 77, "umbrella": "傘を持って出かけましょう", "clothes": "コート必須の寒さ"}, {"label": "1/3", "wd": "日", "date": "2027-01-03", "text": "小雨", "icon": "🌦️", "tmax": 6, "tmin": 3, "pop": 96, "umbrella": "傘を持って出かけましょう", "clothes": "コート必須の寒さ"}, {"label": "1/4", "wd": "月", "date": "2027-01-04", "text": "雨", "icon": "🌧️", "tmax": 8, "tmin": 3, "pop": 54, "umbrella": "傘を持って出かけましょう", "clothes": "コート必須の寒さ"}, {"label": "1/5", "wd": "火", "date": "2027-01-05", "text": "くもり", "icon": "☁️", "tmax": 7, "tmin": 4, "pop": 36, "umbrella": "折りたたみ傘があると安心", "clothes": "コート必須の寒さ"}, {"label": "1/6", "wd": "水", "date": "2027-01-06", "text": "小雨", "icon": "🌦️", "tmax": 6, "tmin": 2, "pop": 21, "umbrella": "傘はいらなそう", "clothes": "コート必須の寒さ"}], "hours": [{"t": 5, "day": "今日", "pop": 0, "temp": 6, "icon": "☀️"}, {"t": 6, "day": "今日", "pop": 0, "temp": 6, "icon": "☀️"}, {"t": 7, "day": "今日", "pop": 0, "temp": 6, "icon": "☀️"}, {"t": 8, "day": "今日", "pop": 0, "temp": 6, "icon": "☀️"}, {"t": 9, "day": "今日", "pop": 0, "temp": 7, "icon": "☀️"}, {"t": 10, "day": "今日", "pop": 0, "temp": 8, "icon": "☀️"}, {"t": 11, "day": "今日", "pop": 0, "temp": 8, "icon": "☀️"}, {"t": 12, "day": "今日", "pop": 0, "temp": 8, "icon": "☀️"}, {"t": 13, "day": "今日", "pop": 0, "temp": 9, "icon": "☀️"}, {"t": 14, "day": "今日", "pop": 0, "temp": 9, "icon": "☀️"}, {"t": 15, "day": "今日", "pop": 0, "temp": 9, "icon": "☀️"}, {"t": 16, "day": "今日", "pop": 0, "temp": 9, "icon": "🌤️"}, {"t": 17, "day": "今日", "pop": 0, "temp": 9, "icon": "🌤️"}, {"t": 18, "day": "今日", "pop": 0, "temp": 8, "icon": "🌤️"}, {"t": 19, "day": "今日", "pop": 0, "temp": 8, "icon": "🌤️"}, {"t": 20, "day": "今日", "pop": 0, "temp": 7, "icon": "🌤️"}, {"t": 21, "day": "今日", "pop": 0, "temp": 7, "icon": "⛅"}, {"t": 22, "day": "今日", "pop": 0, "temp": 7, "icon": "⛅"}, {"t": 23, "day": "今日", "pop": 0, "temp": 7, "icon": "☁️"}, {"t": 0, "day": "明日", "pop": 0, "temp": 7, "icon": "⛅"}, {"t": 1, "day": "明日", "pop": 5, "temp": 7, "icon": "⛅"}, {"t": 2, "day": "明日", "pop": 11, "temp": 7, "icon": "🌤️"}, {"t": 3, "day": "明日", "pop": 18, "temp": 7, "icon": "🌤️"}, {"t": 4, "day": "明日", "pop": 26, "temp": 7, "icon": "🌤️"}, {"t": 5, "day": "明日", "pop": 34, "temp": 6, "icon": "🌤️"}, {"t": 6, "day": "明日", "pop": 37, "temp": 6, "icon": "🌤️"}, {"t": 7, "day": "明日", "pop": 30, "temp": 6, "icon": "🌤️"}, {"t": 8, "day": "明日", "pop": 17, "temp": 7, "icon": "🌤️"}, {"t": 9, "day": "明日", "pop": 8, "temp": 8, "icon": "⛅"}, {"t": 10, "day": "明日", "pop": 4, "temp": 8, "icon": "⛅"}, {"t": 11, "day": "明日", "pop": 3, "temp": 9, "icon": "⛅"}, {"t": 12, "day": "明日", "pop": 8, "temp": 9, "icon": "🌦️"}, {"t": 13, "day": "明日", "pop": 23, "temp": 9, "icon": "🌦️"}, {"t": 14, "day": "明日", "pop": 44, "temp": 10, "icon": "☁️"}, {"t": 15, "day": "明日", "pop": 63, "temp": 10, "icon": "⛅"}, {"t": 16, "day": "明日", "pop": 77, "temp": 11, "icon": "🌦️"}, {"t": 17, "day": "明日", "pop": 90, "temp": 10, "icon": "🌦️"}, {"t": 18, "day": "明日", "pop": 98, "temp": 10, "icon": "🌦️"}, {"t": 19, "day": "明日", "pop": 100, "temp": 10, "icon": "🌦️"}, {"t": 20, "day": "明日", "pop": 99, "temp": 10, "icon": "🌧️"}, {"t": 21, "day": "明日", "pop": 98, "temp": 10, "icon": "🌧️"}, {"t": 22, "day": "明日", "pop": 98, "temp": 10, "icon": "🌧️"}, {"t": 23, "day": "明日", "pop": 99, "temp": 10, "icon": "🌦️"}]}], "jma": {"office": "大阪管区気象台", "reported": "2026-12-30 05:00", "text": "晴れ昼過ぎから時々くもり", "wind": "北西の風後西の風", "pops": [{"t": "06時", "pop": "10"}, {"t": "12時", "pop": "0"}, {"t": "18時", "pop": "0"}, {"t": "00時", "pop": "10"}]}}}</script>
+<script id="archive-data" type="application/json">["2026-12-30", "2026-12-29", "2026-12-28", "2026-12-27", "2026-12-26", "2026-12-25", "2026-12-24", "2026-12-23", "2026-12-22", "2026-12-21", "2026-12-20", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10", "2026-12-09", "2026-12-08", "2026-12-07", "2026-12-06", "2026-12-05", "2026-12-04", "2026-12-03", "2026-12-02", "2026-12-01", "2026-11-30", "2026-11-29", "2026-11-28", "2026-11-27", "2026-11-26", "2026-11-25", "2026-11-24", "2026-11-23", "2026-11-22", "2026-11-21", "2026-11-20", "2026-11-19", "2026-11-18", "2026-11-17", "2026-11-15", "2026-11-14", "2026-11-13", "2026-11-12", "2026-11-11", "2026-11-10", "2026-11-09", "2026-11-08", "2026-11-07", "2026-11-06", "2026-11-05", "2026-11-04", "2026-11-03", "2026-11-02", "2026-11-01", "2026-10-31", "2026-10-30", "2026-10-29", "2026-10-28", "2026-10-27", "2026-10-26", "2026-10-25", "2026-10-24", "2026-10-23", "2026-10-22", "2026-10-21", "2026-10-20", "2026-10-19", "2026-10-18", "2026-10-16", "2026-10-15", "2026-10-14", "2026-10-13", "2026-10-12", "2026-10-11", "2026-10-10", "2026-10-09", "2026-10-08", "2026-10-07", "2026-10-06", "2026-10-05", "2026-10-04", "2026-10-03", "2026-10-02", "2026-10-01", "2026-09-30", "2026-09-29", "2026-09-28", "2026-09-27"]</script>
+<script>
+const D = JSON.parse(document.getElementById('news-data').textContent);
+const ARCH = JSON.parse(document.getElementById('archive-data').textContent);
+const CATS = {"地政学":"--c-geo","経済・金融":"--c-macro","テクノロジー":"--c-tech","日本":"--c-japan","中国・アジア":"--c-asia","エネルギー・資源":"--c-energy"};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dir = v => { const s = String(v ?? ''); return s.startsWith('+') ? 'up' : s.startsWith('-') || s.startsWith('−') ? 'down' : 'flat'; };
+const $ = id => document.getElementById(id);
+const GL = (D.glossary||[]).filter(g=>g.term&&g.desc).sort((a,b)=>b.term.length-a.term.length);
+const usedTerms = new Set();
+const gl = (text, once = true) => {
+  let h = esc(text);
+  for (const g of GL) {
+    if (once && usedTerms.has(g.term)) continue;
+    const t = esc(g.term), i = h.indexOf(t);
+    if (i < 0 || h.lastIndexOf('<', i) > h.lastIndexOf('>', i)) continue;
+    h = h.slice(0,i) + `<span class="term" tabindex="0" data-t="${esc(g.term)}">${t}</span>` + h.slice(i+t.length);
+    if (once) usedTerms.add(g.term);
+  }
+  return h;
+};
+
+const REG = [];
+const reg = fn => { REG.push(fn); return REG.length - 1; };
+const tapAttr = fn => `data-open="${reg(fn)}" tabindex="0" role="button"`;
+const wd = ['日','月','火','水','木','金','土'];
+const dt = new Date(D.date + 'T00:00:00');
+$('date').textContent = `${dt.getFullYear()}年${dt.getMonth()+1}月${dt.getDate()}日（${wd[dt.getDay()]}）`;
+$('updated').textContent = `更新 ${D.generated_at || ''}`;
+document.title = `Morning Brief ${D.date}`;
+
+$('ticker').innerHTML = (D.markets||[]).map(m => `
+  <div class="tk tap" ${tapAttr(()=>marketView(m))}><div class="n">${esc(m.name)}</div>
+  <div class="v num">${esc(m.value)}</div>
+  <div class="c num ${dir(m.change)}">${esc(m.change||'')}</div>
+  ${m.note ? `<div class="note">${esc(m.note)}</div>` : ''}</div>`).join('');
+
+$('lead').textContent = D.lead || '';
+$('points').innerHTML = (D.summary||[]).map(s => `<li>${gl(s)}</li>`).join('');
+const mood = D.mood || {};
+$('moodLabel').textContent = mood.label || '';
+$('moodText').textContent = mood.text || '';
+$('needle').style.left = Math.max(2, Math.min(98, mood.score ?? 50)) + '%';
+$('themes').innerHTML = (D.themes||[]).map(t => `<span class="theme">#${esc(t)}</span>`).join('');
+
+const stories = (D.stories||[]).slice().sort((a,b)=>(b.importance||1)-(a.importance||1));
+const cats = [...new Set(stories.map(s=>s.category))];
+$('filters').innerHTML = ['すべて',...cats].map((c,i)=>`<button class="f ${i?'':'on'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+const impList = (arr, up, s) => (arr||[]).map(x=>`<li class="tap" ${tapAttr(()=>stockView(x, up, s))}><b>${esc(x.name)}</b>${x.code?`<code>${esc(x.code)}</code>`:''}${x.reason?`<span>${esc(x.reason)}</span>`:''}</li>`).join('');
+$('stories').innerHTML = stories.map(s => {
+  const lv = s.importance||2;
+  const up = s.impact?.up?.length, dn = s.impact?.down?.length;
+  return `<article class="card story tap lvl${lv}" ${tapAttr(()=>storyView(s))} data-c="${esc(s.category)}" style="--cat:var(${CATS[s.category]||'--c-other'})">
+    <div class="meta"><span class="cat">${esc(s.category)}</span><span class="stars">${'★'.repeat(lv)}${'☆'.repeat(3-lv)}</span>${s.region?`<span>· ${esc(s.region)}</span>`:''}${s.followup?`<span class="fu">続報</span>`:''}</div>
+    <h4>${esc(s.title)}</h4>
+    ${s.followup && s.delta ? `<div class="delta"><b>昨日から</b>${esc(s.delta)}</div>` : ''}
+    <p>${gl(s.summary)}</p>
+    ${s.why ? `<div class="why"><b>WHY IT MATTERS</b>${gl(s.why)}</div>` : ''}
+    ${up||dn ? `<div class="impact">
+      ${up?`<div class="imp u"><h5>▲ 追い風になりそう</h5><ul>${impList(s.impact.up, true, s)}</ul></div>`:''}
+      ${dn?`<div class="imp d"><h5>▼ 逆風になりそう</h5><ul>${impList(s.impact.down, false, s)}</ul></div>`:''}
+    </div>`:''}
+    <div class="src"><span class="readmore">詳しく読む ›</span></div>
+  </article>`;}).join('');
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('.f'); if(!b) return;
+  $('filters').querySelectorAll('.f').forEach(x=>x.classList.toggle('on', x===b));
+  document.querySelectorAll('.story').forEach(a => a.classList.toggle('hidden', b.dataset.c!=='すべて' && a.dataset.c!==b.dataset.c));
+});
+
+const arrow = {up:'▲',down:'▼',flat:'―'};
+$('sectors').innerHTML = (D.sectors||[]).map(s=>`<div class="sec tap" ${tapAttr(()=>sectorView(s))}><div class="arrow ${s.direction}">${arrow[s.direction]||'―'}</div><div><b>${esc(s.name)}</b><span>${esc(s.reason)}</span></div></div>`).join('');
+$('calendar').innerHTML = (D.calendar||[]).map(e=>`<div class="ev tap" ${tapAttr(()=>calView(e))}><div class="d">${esc(e.date)}<small>${esc(e.time||'')}</small></div><div><b>${esc(e.event)}</b><span>${esc(e.note||'')}</span></div></div>`).join('');
+
+const CATS2 = {"スポーツ":"--c-sports","社会・くらし":"--c-life","エンタメ・カルチャー":"--c-ent","話題・トレンド":"--c-trend","サイエンス・健康":"--c-sci"};
+const W = D.weather || {};
+if (!W.places && !W.jma) { $('wxHead').classList.add('hidden'); $('weather').classList.add('hidden'); }
+else {
+  $('wxNote').textContent = W.jma ? `${W.jma.office} ${W.jma.reported} 発表` : '';
+  const place = p => { const t = p.days[0], m = p.days[1];
+    return `<div class="card place">
+      <div class="top"><div class="ic">${t.icon}</div><div><div class="nm">${esc(p.name)}</div><div class="tx">${esc(t.text)}</div></div>
+      <div class="tp"><b>${t.tmax}°</b><span>${t.tmin}°</span></div></div>
+      <div class="advice"><span class="${t.pop>=30?'rain':''}">☂ 降水 ${t.pop}% · ${esc(t.umbrella)}</span><span>👕 ${esc(t.clothes)}</span></div>
+      <div class="hours-hint"><span>1時間ごとの降水確率</span><span>スワイプで明日まで →</span></div>
+      <div class="hours">${(p.hours||[]).map((h,i,a)=>`<div class="hr${i&&h.day!==a[i-1].day?' nd':''}">${h.t}時<span class="hi">${h.icon}</span><div class="bar"><i style="height:${h.pop}%"></i></div><b>${h.pop}%</b>${h.temp}°</div>`).join('')}</div>
+      ${m?`<div class="tmr">明日 ${m.icon} ${esc(m.text)}　${m.tmax}° / ${m.tmin}°　降水 ${m.pop}%</div>`:''}
+    </div>`; };
+  $('weather').innerHTML = (W.places||[]).map(place).join('') + (W.jma ? `<div class="card jma">
+      <div class="eyebrow">気象庁の予報（大阪府）</div>
+      <p>${esc(W.jma.text)}</p>
+      <div class="pops">${W.jma.pops.map(x=>`<div>${esc(x.t)}〜<b>${esc(x.pop)}%</b></div>`).join('')}</div>
+      <small>${esc(W.jma.wind)}</small></div>` : '') +
+    ((W.places||[]).length ? `<div class="card week"><div class="week-top"><div class="eyebrow">週間予報</div>
+      <div class="seg" id="wkSeg" ${W.places.length<2?'hidden':''}>${W.places.map((p,i)=>`<button class="${i?'':'on'}" data-i="${i}">${esc(p.name)}</button>`).join('')}</div></div>
+      <div class="days" id="wkDays"></div></div>` : '');
+  const week = i => { $('wkDays').innerHTML = W.places[i].days.map(d=>`<div class="day ${d.wd==='土'?'sat':d.wd==='日'?'sun':''}">
+      <div class="dl">${esc(d.label)}<small>${esc(d.wd||'')}</small></div><div class="di">${d.icon}</div><div class="dt">${esc(d.text)}</div>
+      <div class="dx">${d.tmax}°</div><div class="dn">${d.tmin}°</div><div class="dp ${d.pop>=50?'wet':''}">☂${d.pop}%</div></div>`).join(''); };
+  if ($('wkSeg')) { week(0); $('wkSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    $('wkSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); week(+b.dataset.i); }); }
+}
+$('topics').innerHTML = (D.topics||[]).map(t=>`<article class="card topic tap" ${tapAttr(()=>topicView(t))} style="--cat:var(${CATS2[t.category]||'--c-other'})">
+  <div class="meta"><span class="cat">${esc(t.category)}</span></div>
+  <h4>${esc(t.title)}</h4><p>${gl(t.summary)}</p>
+  ${t.hook?`<div class="hook">💬 ${esc(t.hook)}</div>`:''}
+  <span class="readmore">詳しく ›</span>
+</article>`).join('') + (D.trivia ? `<article class="card trivia"><div class="eyebrow">${esc(D.trivia.label||'今日は何の日')}</div><h4>${esc(D.trivia.title)}</h4><p>${esc(D.trivia.text)}</p></article>` : '');
+
+// 作成できなかった日の簡易版：天気と冒頭の説明だけ出す
+if (D.fallback) document.querySelectorAll('main .sh, main > section, main > p').forEach(el => {
+  if (!['wxHead','weather'].includes(el.id) && !el.classList.contains('hero')) el.hidden = true; });
+const WD = D.world || {};
+const WI = WD.items || [];
+if (!WI.length) { ['worldHead','worldIntro','world'].forEach(id => $(id).hidden = true); }
+else {
+  $('worldIntro').textContent = WD.intro || 'その国の新聞・テレビが自分たちの言葉で大きく伝えていること。日本ではあまり報じられない話題を中心に。';
+  const regs = [...new Set(WI.map(w=>w.region).filter(Boolean))];
+  $('wfilters').innerHTML = regs.length > 1 ? ['すべて',...regs].map((r,i)=>`<button class="f ${i?'':'on'}" data-r="${esc(r)}">${esc(r)}</button>`).join('') : '';
+  $('world').innerHTML = WI.slice().sort((a,b)=>!!b.watch-!!a.watch).map(w=>`<article class="card wn tap${w.watch?' watch':''}" ${tapAttr(()=>worldView(w))} data-r="${esc(w.region||'')}">
+    <div class="where"><span class="fl">${esc(w.flag||'🌐')}</span><span>${esc(w.country||'')}</span>${w.watch?`<span class="badge">定点観測</span>`:''}${w.region?`<span class="rg">${esc(w.region)}</span>`:''}</div>
+    <h4>${esc(w.title)}</h4>
+    ${w.watch && w.delta?`<div class="delta"><b>昨日から</b>${esc(w.delta)}</div>`:''}
+    ${w.original?`<div class="orig">${esc(w.original)}</div>`:''}
+    <p>${gl(w.summary)}</p>
+    ${w.local?`<div class="local">🗣 ${gl(w.local)}</div>`:''}
+    <div class="via">${(w.sources||[]).length?`via ${w.sources.map(x=>esc(x.name)).join(' / ')}`:''}<span class="readmore" style="float:right">詳しく ›</span></div>
+  </article>`).join('');
+  $('wfilters').addEventListener('click', e => {
+    const b = e.target.closest('.f'); if(!b) return;
+    $('wfilters').querySelectorAll('.f').forEach(x=>x.classList.toggle('on', x===b));
+    $('world').querySelectorAll('.wn').forEach(a => a.classList.toggle('hidden', b.dataset.r!=='すべて' && a.dataset.r!==b.dataset.r));
+  });
+}
+
+const US = D.usa || {};
+const UI = US.items || [];
+if (!UI.length) { ['usaHead','usaIntro','usa'].forEach(id => $(id).hidden = true); }
+else {
+  $('usaIntro').textContent = US.intro || '';
+  $('usaIntro').hidden = !US.intro;
+  $('usa').innerHTML = UI.map(u=>`<article class="card wn tap" ${tapAttr(()=>usaView(u))}>
+    <div class="where"><span class="fl">🇺🇸</span><span>${esc(u.category||'')}</span>${u.place?`<span class="rg">${esc(u.place)}</span>`:''}</div>
+    <h4>${esc(u.title)}</h4>
+    <p>${gl(u.summary)}</p>
+    ${u.how?`<div class="how"><b>しくみ（だれが、だれに、なぜお金を払う？）</b>${gl(u.how)}</div>`:''}
+    <div class="via">${(u.sources||[]).length?`via ${u.sources.map(x=>esc(x.name)).join(' / ')}`:''}<span class="readmore" style="float:right">詳しく ›</span></div>
+  </article>`).join('');
+}
+
+const WK = D.weekly;
+if (WK && (WK.overview || (WK.items||[]).length)) {
+  $('weeklyHead').hidden = false; $('weekly').hidden = false;
+  $('weekly').innerHTML = `<div class="eyebrow">${esc(WK.range||'今週')}</div><h4>${esc(WK.title||'今週の世界')}</h4>
+    <p>${gl(WK.overview||'')}</p>
+    <div class="wk">${(WK.items||[]).map(i=>`<div><b>${esc(i.title)}</b>${gl(i.text)}</div>`).join('')}</div>`;
+}
+
+const CH = D.changes || [];
+if (!CH.length) { $('chgHead').hidden = true; $('changes').hidden = true; }
+else $('changes').innerHTML = CH.map(c=>`<div class="chg tap" ${tapAttr(()=>changeView(c))}><span class="when ${/今日/.test(c.when||'')?'':'later'}">${esc(c.when||'')}</span><div><b>${esc(c.title)}</b><span>${gl(c.detail||'')}</span></div></div>`).join('');
+
+const P = t => t ? `<p>${gl(t, false)}</p>` : '';
+const sec = (title, body) => body ? `<div><div class="sec-t">${title}</div>${body}</div>` : '';
+const box = (title, body) => body ? `<div class="box"><div class="sec-t">${title}</div>${body}</div>` : '';
+const chartLinks = code => {
+  const c = String(code || ''), out = [];
+  (c.match(/\b\d{3}[0-9A-Z]\b/g) || []).forEach(k => out.push([k, `https://finance.yahoo.co.jp/quote/${k}.T`]));
+  if (!out.length) (c.match(/\b[A-Z]{1,5}\b/g) || []).forEach(k => out.push([k, `https://finance.yahoo.com/quote/${k}`]));
+  return out.length ? `<div class="codes">${out.map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener">📈 ${esc(k)} のチャート</a>`).join('')}</div>` : '';
+};
+const itemList = (arr, up, s) => (arr||[]).length ? `<div class="lst">${arr.map(x=>`<div class="it tap ${up?'u':'d'}" ${tapAttr(()=>stockView(x, up, s))}><b>${esc(x.name)}${x.code?`<code>${esc(x.code)}</code>`:''}</b><span>${esc(x.reason||'')}</span></div>`).join('')}</div>` : '';
+const sources = s => (s.sources||[]).length ? `<div class="src"><div class="sec-t">出典</div>${s.sources.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)} ↗</a>`).join('')}</div>` : '';
+const NOTE = '<div class="note">ニュースからの連想を整理したもので、投資助言ではありません。</div>';
+
+const stockView = (x, up, s) => `
+  <div class="dir ${up?'up':'down'}">${up?'▲ 追い風になりそう':'▼ 逆風になりそう'}</div>
+  <h3>${esc(x.name)}</h3>
+  ${x.code?`<div class="note">コード：${esc(x.code)}</div>`:''}
+  ${box('ひとことで', P(x.reason))}
+  ${sec('なぜそう言えるのか', P(x.detail) || '<p class="note">この号には詳しい解説がありません。</p>')}
+  ${s ? sec('きっかけのニュース', `<div class="lst"><div class="it tap" ${tapAttr(()=>storyView(s))}><b>${esc(s.title)}</b></div></div>`) : ''}
+  ${chartLinks(x.code)}${NOTE}`;
+
+const storyView = s => `
+  <div class="meta"><span class="cat" style="color:var(${CATS[s.category]||'--c-other'})">${esc(s.category)}</span>${s.region?`<span>· ${esc(s.region)}</span>`:''}${s.followup?`<span class="fu">続報</span>`:''}</div>
+  <h3>${esc(s.title)}</h3>
+  ${s.followup && s.delta ? box('昨日から変わったこと', P(s.delta)) : ''}
+  ${P(s.summary)}
+  ${sec('もっと詳しく', P(s.detail))}
+  ${box('なぜ重要か', P(s.why))}
+  ${sec('▲ 追い風になりそう', itemList(s.impact?.up, true, s))}
+  ${sec('▼ 逆風になりそう', itemList(s.impact?.down, false, s))}
+  ${sources(s)}`;
+
+const topicView = t => `
+  <div class="meta"><span class="cat" style="color:var(${CATS2[t.category]||'--c-other'})">${esc(t.category)}</span></div>
+  <h3>${esc(t.title)}</h3>${P(t.summary)}${sec('もっと詳しく', P(t.detail))}
+  ${t.hook ? box('💬 話のネタ', P(t.hook)) : ''}${sources(t)}`;
+
+const worldView = w => `
+  <div class="meta"><span class="cat" style="color:var(--c-world)">${esc(w.flag||'🌐')} ${esc(w.country||'')}${w.region?` · ${esc(w.region)}`:''}</span></div>
+  <h3>${esc(w.title)}</h3>${w.original?`<div class="note"><i>${esc(w.original)}</i></div>`:''}
+  ${w.watch && w.delta ? box('定点観測：昨日から変わったこと', P(w.delta)) : ''}${P(w.summary)}
+  ${sec('もっと詳しく', P(w.detail))}
+  ${w.local ? box('🗣 現地ではこう受け止められている', P(w.local)) : ''}
+  ${w.japan ? sec('日本とのつながり', P(w.japan)) : ''}${sources(w)}`;
+
+const usaView = u => `
+  <div class="meta"><span class="cat" style="color:var(--c-usa)">🇺🇸 ${esc(u.category||'')}${u.place?` · ${esc(u.place)}`:''}</span></div>
+  <h3>${esc(u.title)}</h3>${P(u.summary)}
+  ${u.how ? box('しくみ（だれが、だれに、なぜお金を払う？）', P(u.how)) : ''}
+  ${sec('なぜいま広がっているのか', P(u.why))}${sec('もっと詳しく', P(u.detail))}
+  ${u.japan ? box('🇯🇵 日本では？', P(u.japan)) : ''}${sources(u)}`;
+
+const marketView = m => `
+  <div class="eyebrow">マーケット</div><h3>${esc(m.name)}　<span class="num">${esc(m.value)}</span></h3>
+  <div class="num ${dir(m.change)}" style="font-weight:700">${esc(m.change||'')}</div>${m.note?`<div class="note">${esc(m.note)}</div>`:''}
+  ${sec('なぜ動いたのか・どう見るか', P(m.why) || '<p class="note">この号には解説がありません。</p>')}`;
+
+const sectorView = x => { const up = x.direction !== 'down'; return `
+  <div class="dir ${x.direction}">${arrow[x.direction]||'―'} ${x.direction==='up'?'追い風':x.direction==='down'?'逆風':'方向感なし'}</div>
+  <h3>${esc(x.name)}</h3>${box('ひとことで', P(x.reason))}${sec('くわしく', P(x.detail))}
+  ${sec('関連する銘柄', itemList(x.stocks, up, null))}${NOTE}`; };
+
+const calView = e => `
+  <div class="eyebrow">${esc(e.date)} ${esc(e.time||'')}</div><h3>${esc(e.event)}</h3>
+  ${P(e.note)}${sec('注目ポイント', P(e.detail))}`;
+
+const changeView = c => `
+  <div class="eyebrow">${esc(c.when||'')}</div><h3>${esc(c.title)}</h3>${P(c.detail)}${sec('もっと詳しく', P(c.more))}`;
+
+const termView = g => `<div class="eyebrow">用語ミニ解説</div><h3>${esc(g.term)}</h3>${P(g.desc)}`;
+
+const stack = [];
+const showSheet = () => { const v = stack[stack.length-1]; $('sheetBody').innerHTML = v(); $('sheetBody').scrollTop = 0;
+  $('sheetBack').hidden = stack.length < 2; $('sheetBg').hidden = false; document.body.style.overflow = 'hidden'; };
+const openView = fn => { stack.push(fn); showSheet(); };
+const closeSheet = () => { stack.length = 0; $('sheetBg').hidden = true; document.body.style.overflow = ''; };
+$('sheetX').addEventListener('click', closeSheet);
+$('sheetBack').addEventListener('click', () => { stack.pop(); showSheet(); });
+$('sheetBg').addEventListener('click', e => { if (e.target.id === 'sheetBg') closeSheet(); });
+const activate = e => {
+  if (e.target.closest('a')) return false;
+  const t = e.target.closest('.term');
+  if (t) { const g = GL.find(x=>x.term===t.dataset.t); if (g) { openView(()=>termView(g)); return true; } }
+  const o = e.target.closest('[data-open]');
+  if (o) { const fn = REG[+o.dataset.open]; openView(fn); return true; }
+  return false;
+};
+document.addEventListener('click', e => { if (!e.target.closest('.sheet-bar')) activate(e); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSheet();
+  if ((e.key === 'Enter' || e.key === ' ') && (e.target.matches?.('[data-open],.term'))) { e.preventDefault(); activate(e); }
+});
+
+// ---- 予想の答え合わせ ----
+const T = D.track || {};
+const pct = v => v == null ? '—' : `${v > 0 ? '+' : ''}${v.toFixed(2)}%`;
+const VD = {"的中":["hit","✓"],"外れ":["miss","✗"],"横ばい":["flat","－"]};
+const t1 = T.total?.d1 || {}, t5 = T.total?.d5 || {};
+$('kpis').innerHTML = [
+  ['5営業日後の的中率', t5.rate != null ? t5.rate + '%' : '—', `${t5.n||0}件（的中${t5.hit||0}・外れ${t5.miss||0}）`],
+  ['平均の優位性（5日後）', pct(t5.avg_edge), '予想した向きに指数より何%動いたか'],
+  ['1営業日後の的中率', t1.rate != null ? t1.rate + '%' : '—', `${t1.n||0}件（的中${t1.hit||0}・外れ${t1.miss||0}）・ぶれが大きい参考値`],
+  ['判定待ち', `${T.pending ?? 0}件`, '次の取引日以降に判定'],
+].map(([n,v,sub])=>`<div class="kpi"><div class="n">${n}</div><div class="v num">${v}</div><div class="s">${sub}</div></div>`).join('');
+const RV = D.review || {};
+$('review').innerHTML = `<div class="eyebrow">昨日の振り返り</div><p>${esc(RV.summary || 'まだ振り返りはありません。予想の結果が出た翌朝から、外れた理由と学びをここに書きます。')}</p>` +
+  (RV.items||[]).map(it=>`<div class="rv tap" ${tapAttr(()=>reviewView(it))}><b>${esc(it.title)}</b>${esc(it.lesson||'')}</div>`).join('');
+const H = (T.recent5||[]).length ? 'd5' : 'd1';
+const recent = (H === 'd5' ? T.recent5 : T.recent) || [];
+$('results').innerHTML = recent.length ? `<div class="eyebrow" style="padding:14px 16px 6px">最近の結果（${H==='d5'?5:1}営業日後）</div>` + recent.slice(0,15).map(r=>{
+  const x = r[H], [cls, mark] = VD[x.verdict] || ['flat','－'];
+  return `<div class="rs tap" ${tapAttr(()=>resultView(r))}><span class="vd ${cls}">${mark}</span>
+    <div class="nm">${esc(r.name)} <code class="num" style="font-size:11px;color:var(--sub)">${esc(r.code)}</code><small>${r.date.slice(5).replace('-','/')}号 · ${r.dir==='up'?'▲ 追い風':'▼ 逆風'}と予想</small></div>
+    <div class="fig ${dir(pct(x.ret))}">${pct(x.ret)}<small>指数との差 ${pct(x.excess)}</small></div></div>`; }).join('')
+  : `<div class="empty">まだ結果が出た予想はありません。判定待ちが ${T.pending ?? 0} 件あります。翌営業日の終値が出た次の朝から、ここに ✓ / ✗ が並びます。</div>`;
+const LS = T.lessons || [];
+if (LS.length) $('lessons').innerHTML = LS.map(l=>`<li>${esc(l)}</li>`).join('');
+else $('lessonsBox').hidden = true;
+
+const reviewView = it => `<div class="eyebrow">昨日の振り返り</div><h3>${esc(it.title)}</h3>
+  ${sec('なぜそうなったか', P(it.why))}${box('次にどう活かすか', P(it.lesson))}`;
+const resultView = r => { const row = (h, x) => x ? `<div class="box"><div class="sec-t">${h}営業日後（${esc(x.date)}）　${esc(x.verdict)}</div>
+    <p>株価 <b class="${dir(pct(x.ret))}">${pct(x.ret)}</b>　指数 ${pct(x.bench)}　→ 指数との差 <b class="${dir(pct(x.excess))}">${pct(x.excess)}</b></p></div>` : '';
+  return `<div class="dir ${r.dir}">${r.dir==='up'?'▲ 追い風':'▼ 逆風'}と予想（${esc(r.date)}号）</div>
+  <h3>${esc(r.name)}　<span class="num" style="font-size:16px">${esc(r.code)}</span></h3>
+  ${sec('予想した理由', P(r.reason))}${sec('元になったニュース・テーマ', P(r.context))}
+  <div class="note">基準：${esc(r.base_date)} の終値 ${r.base_price}</div>
+  ${row(1, r.d1)}${row(5, r.d5) || '<div class="note">5営業日後の結果はまだ出ていません。</div>'}
+  ${chartLinks(r.code)}${NOTE}`; };
+
+const sel = $('archive');
+
+sel.innerHTML = ARCH.map(d=>`<option value="${d}" ${d===D.date?'selected':''}>${d}</option>`).join('');
+sel.addEventListener('change', () => { location.href = (location.pathname.includes('/editions/') ? '' : 'editions/') + sel.value + '.html'; });
+
+const root = document.documentElement;
+try { const t = localStorage.getItem('mb-theme'); if (t) root.dataset.theme = t; } catch(e){}
+$('theme').addEventListener('click', () => {
+  const dark = root.dataset.theme ? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('mb-theme', root.dataset.theme); } catch(e){}
+});
+</script>
+</body>
+</html>
